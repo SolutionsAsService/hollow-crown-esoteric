@@ -2,8 +2,9 @@
 ## Master Game Design & Development Specification
 
 **Studio:** Shadow Experimental Games  
+**Platform** Browser
 **Genre:** Interactive Literary Adventure / Esoteric Theatre / Choose Your Own Adventure / Experimental Narrative RPG  
-**Primary Language:** Python  
+**Primary Language:** Javascript  
 **Machine Learning:** PyTorch  
 **Narrative Style:** Shakespearean English  
 **Presentation:** Dark theatrical, occult, Elizabethan, surreal, literary  
