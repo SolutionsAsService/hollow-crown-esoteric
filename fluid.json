@@ -1,0 +1,5 @@
+{
+  "project": "hollow-crown-esoteric",
+  "static_dir": "site",
+  "routes": [{ "pattern": "/", "target": "static" }]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hollow Crown: an interactive Shakespearean play</title>
+<meta name="description" content="A playable literary experiment: an interactive Shakespearean tragedy in an empty theatre, with branching choices, occult mysteries and a code incantation. Act I is playable.">
+<meta name="theme-color" content="#0B0708">
+<meta property="og:title" content="The Hollow Crown">
+<meta property="og:description" content="An interactive Shakespearean play in an empty theatre. Act I, playable in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hollow-crown-esoteric.shadw.app/">
+<meta property="og:image" content="https://hollow-crown-esoteric.shadw.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#ms">Skip to the manuscript</a>
+
+<!-- TITLE: the first screen is the stage itself, with the candle that the whole play turns on -->
+<section id="title" class="screen" aria-labelledby="t-h">
+  <div class="title-art" id="title-art" aria-hidden="true"></div>
+  <div class="title-copy">
+    <p class="kicker">Shadow Experimental Games presents</p>
+    <h1 id="t-h">The Hollow Crown</h1>
+    <p class="motto">All the world’s a stage, and every choice a line unwritten.</p>
+    <div class="title-actions">
+      <button class="btn primary" id="btn-begin" type="button">Raise the curtain</button>
+      <button class="btn" id="btn-continue" type="button" hidden>Continue the performance</button>
+    </div>
+    <p class="fineprint">Act I · The Empty Theatre · a first playable slice. Five acts are planned; this is the first.</p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen" hidden>
+  <header class="playbill" aria-label="Playbill">
+    <div class="pb-title"><span class="pb-mark">The Hollow Crown</span><span class="pb-where" id="pb-where"></span></div>
+    <div class="pb-prog" id="pb-prog" aria-label="Progress"></div>
+    <div class="pb-tools">
+      <button class="icon" id="btn-settings" type="button" aria-haspopup="dialog">Settings</button>
+      <button class="icon" id="btn-home" type="button">Title</button>
+    </div>
+  </header>
+
+  <main class="play">
+    <section class="stage" aria-label="The Stage"><div id="stage-art"></div></section>
+    <section class="ms" id="ms" tabindex="-1" aria-label="The Manuscript">
+      <div class="ms-scroll" id="ms-scroll"><div class="page" id="page" aria-live="polite"></div></div>
+      <div class="choices" id="choices" role="group" aria-label="What will you do?"></div>
+    </section>
+  </main>
+
+  <aside class="side" id="side" aria-label="The Book of Reckoning">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-ledger" aria-controls="p-ledger" aria-selected="true" type="button">Ledger</button>
+      <button role="tab" id="tab-dramatis" aria-controls="p-dramatis" aria-selected="false" type="button">Dramatis Personae</button>
+      <button role="tab" id="tab-grimoire" aria-controls="p-grimoire" aria-selected="false" type="button">Grimoire</button>
+      <button class="close" id="side-close" type="button">Close</button>
+    </div>
+    <div class="panel" id="p-ledger" role="tabpanel" aria-labelledby="tab-ledger"></div>
+    <div class="panel" id="p-dramatis" role="tabpanel" aria-labelledby="tab-dramatis" hidden></div>
+    <div class="panel" id="p-grimoire" role="tabpanel" aria-labelledby="tab-grimoire" hidden></div>
+  </aside>
+
+  <nav class="tabbar" aria-label="Open the Book of Reckoning">
+    <button type="button" data-open="ledger">Ledger</button>
+    <button type="button" data-open="dramatis">Dramatis Personae</button>
+    <button type="button" data-open="grimoire">Grimoire</button>
+  </nav>
+</section>
+
+<dialog id="settings" aria-labelledby="set-h">
+  <h2 id="set-h">The Prompter’s Notes</h2>
+  <div class="set-row"><span>Sound</span><button class="btn" id="set-sound" type="button" aria-pressed="false">Off</button></div>
+  <div class="set-row"><span>Animation</span><button class="btn" id="set-motion" type="button" aria-pressed="true">On</button></div>
+  <div class="set-row"><span>Pace</span><button class="btn" id="set-pace" type="button">Beat by beat</button></div>
+  <div class="set-row"><span>Begin the play anew</span><button class="btn" id="set-reset" type="button">Start over</button></div>
+  <form method="dialog"><button class="btn primary" type="submit">Close</button></form>
+</dialog>
+
+<noscript><p class="noscript">The Hollow Crown is played in the browser and needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

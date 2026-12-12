@@ -1,0 +1,1877 @@
+{
+  "id": "act1",
+  "title": "Act I",
+  "name": "The Empty Theatre",
+  "start": "candle",
+  "next": {
+    "title": "Act II",
+    "name": "The Kingdom of Glass",
+    "note": "Not yet written in this build. The first slice ends here."
+  },
+  "scenes": {
+    "candle": {
+      "title": "The Candle",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter"
+        ],
+        "candle": "lit"
+      },
+      "onEnter": {
+        "flags": [
+          "act1_begun"
+        ]
+      },
+      "sound": "bell13",
+      "beats": [
+        {
+          "k": "dir",
+          "t": "The house is dark. There is no audience: the benches stand in rows like a congregation drowned. Upon the bare boards burns a single candle, and its light goes no farther than it must."
+        },
+        {
+          "k": "dir",
+          "t": "Beneath the stage a bell begins to toll. It tolls thirteen times. From the prompter’s box, where no one sat before, a figure rises with a book held shut against his chest."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou standest where the candle fears to burn,",
+            "And every shadow knows the part thou play’st.",
+            "The play hath long begun; the house is dark;",
+            "And what it ends in no man yet hath writ."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask",
+          "text": "Ask what play is being performed.",
+          "tag": "curiosity",
+          "to": "prompter",
+          "goto": "masks",
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "What play? The one that thou art standing in.",
+                "A title is the last thing that is writ,",
+                "And so it waits, as thou dost, in the wings."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "text": "Declare that thou art no player, and wilt not be cast.",
+          "tag": "defiance",
+          "to": "prompter",
+          "goto": "masks",
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "Thou wilt not be cast? Then who doth speak these words?",
+                "The wish to leave a play is half a part;",
+                "Refusal, friend, hath been a famous role."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bow",
+          "text": "Say nothing. Bow, as a guest within another’s house.",
+          "tag": "compassion",
+          "to": "prompter",
+          "goto": "masks",
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "A bow. Good. Courtesy is half a script,",
+                "And few who cross this stage can spare the half.",
+                "The rest, I think, thou wilt compose thyself."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "masks": {
+      "title": "The Masks",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter"
+        ],
+        "candle": "lit",
+        "chest": true
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "The Prompter sets his book upon the lectern, and opens a chest. Within lie eight masks, each face upward on faded velvet, each with a different patience."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Declare what face thou wearest unto fate.",
+            "Eight masks are here. The play is wide enough",
+            "For any one, though not for all at once."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "prince",
+          "text": "Take the mask of the Exiled Prince.",
+          "tag": "ambition",
+          "to": "prompter",
+          "goto": "balcony",
+          "effects": {
+            "role": "prince",
+            "flags": [
+              "role_chosen"
+            ]
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "A prince, and exiled: there’s a tragedy",
+                "Half-written. Mind thou do not finish it."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "philosopher",
+          "text": "Take the mask of the Wandering Philosopher.",
+          "tag": "curiosity",
+          "to": "prompter",
+          "goto": "balcony",
+          "effects": {
+            "role": "philosopher",
+            "flags": [
+              "role_chosen"
+            ]
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "A mind that walks. Thy feet will weary first;",
+                "Thy questions, I suspect, will not."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alchemist",
+          "text": "Take the mask of the Alchemist.",
+          "tag": "ambition",
+          "to": "prompter",
+          "goto": "balcony",
+          "effects": {
+            "role": "alchemist",
+            "flags": [
+              "role_chosen"
+            ]
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "Thou’lt find the work already under way.",
+                "Be careful what thou turn’st to gold, and why."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fool",
+          "text": "Take the mask of the Fool.",
+          "tag": "deception",
+          "to": "prompter",
+          "goto": "balcony",
+          "effects": {
+            "role": "fool",
+            "flags": [
+              "role_chosen"
+            ]
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "prompter",
+              "l": [
+                "A fool! The only part that may tell truth",
+                "And have it taken for the fool’s own jest."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "usurper",
+          "text": "The Usurper",
+          "locked": "The mask is sewn shut in this slice of the play."
+        },
+        {
+          "id": "scholar",
+          "text": "The Occult Scholar",
+          "locked": "The mask is sewn shut in this slice of the play."
+        },
+        {
+          "id": "nameless",
+          "text": "The Nameless Stranger",
+          "locked": "The mask is sewn shut in this slice of the play."
+        },
+        {
+          "id": "ghost",
+          "text": "The Ghost of a Forgotten King",
+          "locked": "The mask is sewn shut in this slice of the play."
+        }
+      ]
+    },
+    "balcony": {
+      "title": "The Three Doors",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "stranger"
+        ],
+        "candle": "lit"
+      },
+      "onEnter": {
+        "flags": [
+          "balcony_seen"
+        ]
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Above, upon the balcony, a figure leans on the rail, his face a mask of white lacquer. He is looking not at thee but at the empty benches, as if they had answered him.",
+          "when": {
+            "not": "door_any"
+          }
+        },
+        {
+          "k": "say",
+          "who": "stranger",
+          "l": [
+            "Three doors await thee, and three truths therein.",
+            "Yet choose with care, for none shall lead thee home."
+          ],
+          "when": {
+            "not": "door_any"
+          }
+        },
+        {
+          "k": "dir",
+          "t": "Thou seest them now. A trapdoor under the lectern, from which the bell’s voice climbs. A manuscript upon the lectern, open under a glass weight. And the balcony stair, where the Stranger waits.",
+          "when": {
+            "not": "door_any"
+          }
+        },
+        {
+          "k": "dir",
+          "t": "The candle gutters and recovers. The stage waits as a held breath waits.",
+          "when": "door_any"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Another door is shut behind thee. Good.",
+            "The play grows thicker with each one thou hast passed."
+          ],
+          "when": {
+            "all": [
+              "door_any",
+              {
+                "not": {
+                  "count": {
+                    "flags": [
+                      "door_names",
+                      "door_bell",
+                      "door_script"
+                    ],
+                    "atLeast": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Two doors, and the third thou mayst leave ajar.",
+            "Whene’er thou’rt ready, ask me for the reckoning."
+          ],
+          "when": {
+            "count": {
+              "flags": [
+                "door_names",
+                "door_bell",
+                "door_script"
+              ],
+              "atLeast": 2
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "stranger",
+          "text": "Approach the Stranger and demand his name.",
+          "tag": "courage",
+          "to": "stranger",
+          "goto": "stranger",
+          "when": {
+            "not": "door_names"
+          }
+        },
+        {
+          "id": "bell",
+          "text": "Descend beneath the stage, toward the bell.",
+          "tag": "curiosity",
+          "to": "astronomer",
+          "goto": "bell",
+          "when": {
+            "not": "door_bell"
+          }
+        },
+        {
+          "id": "lectern",
+          "text": "Examine the ancient manuscript upon the lectern.",
+          "tag": "curiosity",
+          "to": "alchemist",
+          "goto": "lectern",
+          "when": {
+            "not": "door_script"
+          }
+        },
+        {
+          "id": "silent",
+          "text": "Remain silent, and observe the unfolding scene.",
+          "tag": "compassion",
+          "to": "prompter",
+          "goto": "silent",
+          "when": {
+            "all": [
+              {
+                "not": "door_any"
+              },
+              {
+                "not": "silent_done"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fool",
+          "text": "A bell of brass jingles behind thee. Someone is tugging at thy sleeve.",
+          "tag": "curiosity",
+          "to": "fool",
+          "goto": "fool",
+          "when": {
+            "all": [
+              "door_any",
+              {
+                "not": "fool_met"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reckoning",
+          "text": "Declare that thou hast seen enough, and ask the Prompter for the reckoning.",
+          "tag": "courage",
+          "to": "prompter",
+          "goto": "reckoning",
+          "when": {
+            "count": {
+              "flags": [
+                "door_names",
+                "door_bell",
+                "door_script"
+              ],
+              "atLeast": 2
+            }
+          }
+        }
+      ]
+    },
+    "stranger": {
+      "title": "The Toll of Names",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "stranger"
+        ],
+        "candle": "lit",
+        "focus": "stranger"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "The Stranger comes down the balcony stair without a sound. Close to, his mask has no mouth at all; the voice seems to arrive from somewhere behind it."
+        },
+        {
+          "k": "say",
+          "who": "stranger",
+          "l": [
+            "Come, give thy name; it is the toll I take.",
+            "A true one buys thee passage, and a false",
+            "One buys it too, but dearer in the end."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "true",
+          "text": "Give thy true name, and mean it.",
+          "tag": "compassion",
+          "to": "stranger",
+          "goto": "balcony",
+          "effects": {
+            "flags": [
+              "name_true",
+              "key_given",
+              "door_names",
+              "door_any"
+            ],
+            "items": [
+              "brass_key"
+            ],
+            "attr": {
+              "wisdom": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "stranger",
+              "l": [
+                "So plainly given! It is heavy, that.",
+                "Hold fast to it: the stage hath thieves enough."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "He presses a brass key into thy palm. It is warm, as though lately held."
+            }
+          ]
+        },
+        {
+          "id": "false",
+          "text": "Give a false name, and give it boldly.",
+          "tag": "deception",
+          "to": "stranger",
+          "goto": "balcony",
+          "effects": {
+            "flags": [
+              "name_false",
+              "key_given",
+              "door_names",
+              "door_any"
+            ],
+            "items": [
+              "brass_key"
+            ],
+            "attr": {
+              "deception": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "stranger",
+              "l": [
+                "A lie so smoothly made is nearly art.",
+                "I take it for the truth that thou wilt lie,",
+                "And that, in this house, is a name worth having."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "He presses a brass key into thy palm. It is warm, as though lately held."
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "text": "Refuse a name. Say thou art owed one first.",
+          "tag": "defiance",
+          "to": "stranger",
+          "goto": "balcony",
+          "effects": {
+            "flags": [
+              "name_refused",
+              "door_names",
+              "door_any"
+            ],
+            "attr": {
+              "courage": 1,
+              "sanity": -1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "stranger",
+              "l": [
+                "Refused! Then go unnamed, and see how long",
+                "The dark will keep thee company for free."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "He does not give thee the key. The balcony stair takes him back, a step at a time, and the quiet where he stood feels recently vacated."
+            }
+          ]
+        },
+        {
+          "id": "heir",
+          "text": "Say that thou art heir to all this ruin.",
+          "tag": "ambition",
+          "to": "stranger",
+          "goto": "balcony",
+          "when": {
+            "role": [
+              "prince"
+            ]
+          },
+          "effects": {
+            "flags": [
+              "name_heir",
+              "key_given",
+              "door_names",
+              "door_any"
+            ],
+            "items": [
+              "brass_key"
+            ],
+            "attr": {
+              "ambition": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "stranger",
+              "l": [
+                "An heir to ruin owns the greater part",
+                "Of every kingdom, for they all must fall."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "He presses a brass key into thy palm. It is warm, as though lately held."
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "text": "Ask him what a name is, before thou givest one.",
+          "tag": "curiosity",
+          "to": "stranger",
+          "goto": "balcony",
+          "when": {
+            "role": [
+              "philosopher"
+            ]
+          },
+          "effects": {
+            "flags": [
+              "name_questioned",
+              "key_given",
+              "door_names",
+              "door_any"
+            ],
+            "items": [
+              "brass_key"
+            ],
+            "attr": {
+              "wisdom": 1,
+              "knowledge": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "stranger",
+              "l": [
+                "What is a name? A hook for others’ hands.",
+                "Keep thine. I’ll take thy question in its stead."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "He presses a brass key into thy palm. It is warm, as though lately held."
+            }
+          ]
+        },
+        {
+          "id": "joke",
+          "text": "Give him a name that is also a joke.",
+          "tag": "deception",
+          "to": "stranger",
+          "goto": "balcony",
+          "when": {
+            "role": [
+              "fool"
+            ]
+          },
+          "effects": {
+            "flags": [
+              "name_false",
+              "key_given",
+              "door_names",
+              "door_any"
+            ],
+            "items": [
+              "brass_key"
+            ],
+            "attr": {
+              "deception": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "stranger",
+              "l": [
+                "Ha! A name that wears its own cap and bells.",
+                "I never laugh; I note it down instead."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "He presses a brass key into thy palm. It is warm, as though lately held."
+            }
+          ]
+        }
+      ]
+    },
+    "bell": {
+      "title": "The Thirteenth Toll",
+      "place": "cellar",
+      "stage": {
+        "present": [
+          "astronomer"
+        ],
+        "candle": "lit"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "A trapdoor yawns beneath the lectern. Thou descend’st a ladder worn smooth by hands that were never there. Below, the great bell hangs in the dark, mouth upward, like a bowl for something falling."
+        },
+        {
+          "k": "dir",
+          "t": "Beside it sits an old man in a threadbare gown, his eyes bound in black silk, a brass telescope aimed at the underside of the stage."
+        },
+        {
+          "k": "say",
+          "who": "astronomer",
+          "l": [
+            "Come softly, for the bell is still awake.",
+            "Thirteen it told, though there are twelve hours here;",
+            "The thirteenth is the hour no clock admits.",
+            "I keep a star I have not seen once. It",
+            "Shines only when no eye is turned upon it.",
+            "Look, if thou wilt. But that will end the star."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "look",
+          "text": "Put thine eye to the glass, and look.",
+          "tag": "curiosity",
+          "to": "astronomer",
+          "goto": "bell_end",
+          "effects": {
+            "flags": [
+              "star_seen"
+            ],
+            "attr": {
+              "sanity": -1,
+              "knowledge": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "dir",
+              "t": "The glass is full of ordinary dark. Then, at its farthest edge, something white that wavers, and goes out, exactly as thine eye arrives."
+            },
+            {
+              "k": "say",
+              "who": "astronomer",
+              "l": [
+                "It went? I felt it go. It always goes.",
+                "Thou hast the proof, and I am left the faith."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "text": "Refuse the glass, and take his word upon the star.",
+          "tag": "compassion",
+          "to": "astronomer",
+          "goto": "bell_end",
+          "effects": {
+            "flags": [
+              "star_unobserved"
+            ],
+            "attr": {
+              "wisdom": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "astronomer",
+              "l": [
+                "Thou’lt trust a thing thou hast not seen? Then thou",
+                "Art halfway to astronomy. The rest",
+                "Is learning what is lit by trust alone."
+              ]
+            },
+            {
+              "k": "dir",
+              "t": "Overhead, very faintly, something that is not a star is kind enough to go on shining."
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "text": "Ask what the thirteenth toll is counting.",
+          "tag": "curiosity",
+          "to": "astronomer",
+          "goto": "bell_end",
+          "effects": {
+            "flags": [
+              "knows_thirteen"
+            ],
+            "attr": {
+              "wisdom": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "astronomer",
+              "l": [
+                "It counts the one who is not in the count.",
+                "The twelve are hours; the thirteenth is the watcher.",
+                "Each play requires one, though it hath none."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ring",
+          "text": "Take hold of the bell-rope, and ring it thyself.",
+          "tag": "defiance",
+          "to": "astronomer",
+          "goto": "bell_end",
+          "fate": {
+            "chance": 0.5,
+            "success": {
+              "effects": {
+                "flags": [
+                  "bell_answered"
+                ],
+                "attr": {
+                  "fate": 1,
+                  "sanity": -1
+                }
+              },
+              "reaction": [
+                {
+                  "k": "dir",
+                  "t": "Twelve strokes, honest hours. And then a thirteenth, which thou didst not strike, comes up through the floor and past thee, looking for whoever is listening."
+                },
+                {
+                  "k": "say",
+                  "who": "astronomer",
+                  "l": [
+                    "Thou rang’st it twelve; the bell did add the last.",
+                    "That is a courtesy it shows to few."
+                  ]
+                }
+              ]
+            },
+            "fail": {
+              "effects": {
+                "attr": {
+                  "courage": 1
+                }
+              },
+              "reaction": [
+                {
+                  "k": "dir",
+                  "t": "Twelve strokes, and then the silence of a bell that has said what it intended."
+                },
+                {
+                  "k": "say",
+                  "who": "astronomer",
+                  "l": [
+                    "Twelve only. Honest hours; nothing more.",
+                    "The thirteenth is not made for ringing, friend,",
+                    "But being rung."
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "bell_end": {
+      "title": "The Star Unlooked-At",
+      "place": "cellar",
+      "stage": {
+        "present": [
+          "astronomer"
+        ],
+        "candle": "lit"
+      },
+      "onEnter": {
+        "flags": [
+          "door_bell",
+          "door_any"
+        ]
+      },
+      "beats": [
+        {
+          "k": "say",
+          "who": "astronomer",
+          "l": [
+            "Go up, and tell them nothing: they will hear it",
+            "In any case. But take this, ere thou go’st:",
+            "A chart that maps a sky which knows thee not."
+          ]
+        },
+        {
+          "k": "dir",
+          "t": "He folds a square of dark paper into thy hand. Seven small points are pricked upon it, each with a hair-fine line to the next. Thou climb’st the ladder back toward the candle."
+        }
+      ],
+      "choices": [
+        {
+          "id": "up",
+          "text": "Climb back toward the candle.",
+          "tag": "courage",
+          "to": "astronomer",
+          "goto": "balcony",
+          "effects": {
+            "items": [
+              "star_chart"
+            ]
+          }
+        }
+      ]
+    },
+    "lectern": {
+      "title": "The First Incantation",
+      "place": "lectern",
+      "stage": {
+        "present": [
+          "alchemist"
+        ],
+        "candle": "lit"
+      },
+      "onEnter": {
+        "flags": [
+          "lectern_seen"
+        ]
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "The lectern stands at the lip of the stage, where a prompter’s book might lie. Instead there is a single sheet pinned open beneath a glass weight, covered in a hand that slopes the wrong way. Under the inscription, a block of strange, orderly text."
+        },
+        {
+          "k": "dir",
+          "t": "A cough from the wings. A woman in a leather apron, smelling of vinegar and hot iron, steps into the light."
+        },
+        {
+          "k": "say",
+          "who": "alchemist",
+          "l": [
+            "Behold, the language by which all things are bound.",
+            "Read it as it runs: a man asks matter",
+            "What it hath to give, and matter answers",
+            "Only what he asks. No more. No less."
+          ]
+        },
+        {
+          "k": "code",
+          "id": "transmute"
+        }
+      ],
+      "choices": [
+        {
+          "id": "speak",
+          "text": "Speak an intention, and let the formula answer.",
+          "tag": "curiosity",
+          "to": "alchemist",
+          "goto": "incantation"
+        },
+        {
+          "id": "tear",
+          "text": "Tear the sheet from the lectern, and pocket it.",
+          "tag": "ambition",
+          "to": "alchemist",
+          "goto": "balcony",
+          "effects": {
+            "flags": [
+              "page_torn",
+              "door_script",
+              "door_any"
+            ],
+            "items": [
+              "torn_page"
+            ],
+            "attr": {
+              "ambition": 1,
+              "knowledge": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "alchemist",
+              "l": [
+                "Thou tak’st the page and leav’st me all the ink!",
+                "A thief of formulae is but a cook",
+                "Who steals the supper, and not the hunger."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "text": "Decline. Thou wilt not speak what thou dost not understand.",
+          "tag": "courage",
+          "to": "alchemist",
+          "goto": "balcony",
+          "effects": {
+            "flags": [
+              "door_script",
+              "door_any"
+            ],
+            "attr": {
+              "wisdom": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "alchemist",
+              "l": [
+                "Prudence! It is the cheapest form of fear,",
+                "And sometimes the most costly of the virtues."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "incantation": {
+      "title": "The Incantation",
+      "place": "lectern",
+      "stage": {
+        "present": [
+          "alchemist"
+        ],
+        "candle": "lit"
+      },
+      "onEnter": {
+        "flags": [
+          "door_script",
+          "door_any"
+        ]
+      },
+      "code": {
+        "fn": "transmute",
+        "teach": [
+          "A function takes arguments (here, an element and an intention) and returns one answer.",
+          "if, else if and else test conditions in order, and the first that holds decides. The “final else” catches everything not named.",
+          "=== asks whether two values are exactly the same. One = would assign, and would change the thing you asked about."
+        ],
+        "results": {
+          "gold": {
+            "effects": {
+              "attr": {
+                "ambition": 1,
+                "sanity": -1
+              },
+              "flags": [
+                "wrought_gold"
+              ]
+            },
+            "say": [
+              "Gold! The first wish, and the most expected.",
+              "Thou hast the crown. Mind how it sits upon thy sleep."
+            ]
+          },
+          "wisdom": {
+            "effects": {
+              "attr": {
+                "knowledge": 1,
+                "wisdom": 1
+              },
+              "flags": [
+                "wrought_stone"
+              ]
+            },
+            "say": [
+              "The Stone. A trade’s whole sermon in a pebble;",
+              "It weighs no more than what thou’lt do with it."
+            ]
+          },
+          "wisdom_star": {
+            "effects": {
+              "attr": {
+                "knowledge": 2,
+                "wisdom": 1
+              },
+              "flags": [
+                "wrought_star"
+              ]
+            },
+            "say": [
+              "A star unspoilt? I did not write that line.",
+              "The formula hath learned from the chart. Say how."
+            ]
+          },
+          "name": {
+            "effects": {
+              "attr": {
+                "knowledge": 1,
+                "deception": 1
+              },
+              "flags": [
+                "wrought_name"
+              ]
+            },
+            "say": [
+              "A name worn smooth, with no one to claim it.",
+              "I’ve seen that substance once. It did not last."
+            ]
+          },
+          "silence": {
+            "effects": {
+              "attr": {
+                "wisdom": 1,
+                "sanity": 1
+              },
+              "flags": [
+                "wrought_silence"
+              ]
+            },
+            "say": [
+              "Nothing? Silence is the hardest thing to read.",
+              "The else clause answers: that is how it works."
+            ]
+          }
+        }
+      },
+      "beats": [
+        {
+          "k": "say",
+          "who": "alchemist",
+          "l": [
+            "Now speak the purpose of thy heart,",
+            "And see what substance answers unto thee."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "text": "Close the manuscript, and step back from the lectern.",
+          "tag": "courage",
+          "to": "alchemist",
+          "goto": "balcony"
+        }
+      ]
+    },
+    "fool": {
+      "title": "The Fool’s Wager",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "fool"
+        ],
+        "candle": "lit",
+        "focus": "fool"
+      },
+      "onEnter": {
+        "flags": [
+          "fool_met"
+        ]
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Behind thee, bells: a short, bright, foolish noise. A figure in motley of five faded colours, in a cap whose every point ends in a brass bell, is walking the orchestra rail as though it were a road."
+        },
+        {
+          "k": "say",
+          "who": "fool",
+          "l": [
+            "God save thee, traveller! I am the Fool,",
+            "The only fixture here the Prompter cannot school.",
+            "He writes the kings; the clowns are left to chance,",
+            "And so I dance, and so, for nothing, dance."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "fool",
+          "l": [
+            "Wilt wager? A penny’s worth of truth, against",
+            "A penny. Call it, heads or tails, and see."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "heads",
+          "text": "Call heads.",
+          "tag": "courage",
+          "to": "fool",
+          "goto": "balcony",
+          "fate": {
+            "chance": 0.5,
+            "success": {
+              "effects": {
+                "flags": [
+                  "fool_secret"
+                ],
+                "attr": {
+                  "fate": 1
+                },
+                "rel": {
+                  "fool": {
+                    "trust": 1
+                  }
+                }
+              },
+              "reaction": [
+                {
+                  "k": "dir",
+                  "t": "The coin turns once in the candlelight and lands as thou hast called."
+                },
+                {
+                  "k": "say",
+                  "who": "fool",
+                  "l": [
+                    "A true call! Then a truth, as promised:",
+                    "Ask who it is that prompts the Prompter."
+                  ]
+                }
+              ]
+            },
+            "fail": {
+              "effects": {
+                "flags": [
+                  "fool_jest"
+                ],
+                "rel": {
+                  "fool": {
+                    "affection": 1
+                  }
+                }
+              },
+              "reaction": [
+                {
+                  "k": "dir",
+                  "t": "The coin turns once, and lands against thee."
+                },
+                {
+                  "k": "say",
+                  "who": "fool",
+                  "l": [
+                    "Lost! Then I keep the penny, and thou the jest:",
+                    "A fool that keeps his truth is thought the best."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tails",
+          "text": "Call tails.",
+          "tag": "deception",
+          "to": "fool",
+          "goto": "balcony",
+          "fate": {
+            "chance": 0.5,
+            "success": {
+              "effects": {
+                "flags": [
+                  "fool_secret"
+                ],
+                "attr": {
+                  "fate": 1
+                },
+                "rel": {
+                  "fool": {
+                    "trust": 1
+                  }
+                }
+              },
+              "reaction": [
+                {
+                  "k": "dir",
+                  "t": "The coin turns once in the candlelight and lands as thou hast called."
+                },
+                {
+                  "k": "say",
+                  "who": "fool",
+                  "l": [
+                    "A true call! Then a truth, as promised:",
+                    "Ask who it is that prompts the Prompter."
+                  ]
+                }
+              ]
+            },
+            "fail": {
+              "effects": {
+                "flags": [
+                  "fool_jest"
+                ],
+                "rel": {
+                  "fool": {
+                    "affection": 1
+                  }
+                }
+              },
+              "reaction": [
+                {
+                  "k": "dir",
+                  "t": "The coin turns once, and lands against thee."
+                },
+                {
+                  "k": "say",
+                  "who": "fool",
+                  "l": [
+                    "Lost! Then I keep the penny, and thou the jest:",
+                    "A fool that keeps his truth is thought the best."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "laugh",
+          "text": "Laugh, and tell him thou art glad of company.",
+          "tag": "compassion",
+          "to": "fool",
+          "goto": "balcony",
+          "effects": {
+            "flags": [
+              "fool_friend"
+            ],
+            "attr": {
+              "sanity": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "fool",
+              "l": [
+                "Glad of me? No traveller was ever glad.",
+                "They’re glad of fire, of bread, of being gone.",
+                "Well. I shall try to be a little of all three."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demand",
+          "text": "Demand that he speak plainly, for once.",
+          "tag": "defiance",
+          "to": "fool",
+          "goto": "balcony",
+          "effects": {
+            "attr": {
+              "courage": 1
+            }
+          },
+          "reaction": [
+            {
+              "k": "say",
+              "who": "fool",
+              "l": [
+                "Plainly? I’ll try, though I fear I have forgot how.",
+                "The plain truth is that nothing here is plain,",
+                "And that’s as plain as plain can be. Good day."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "silent": {
+      "title": "The Overheard",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "stranger"
+        ],
+        "candle": "lit"
+      },
+      "onEnter": {
+        "flags": [
+          "silent_done",
+          "overheard",
+          "saw_no_shadow"
+        ],
+        "attr": {
+          "wisdom": 1,
+          "sanity": -1
+        }
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Thou say’st nothing. The silence is a kind of costume, and thou wear’st it well. In a theatre no one notices silence until someone breaks it."
+        },
+        {
+          "k": "dir",
+          "t": "The Stranger on his balcony and the Prompter in his box begin to speak: to each other, or perhaps from the same throat."
+        },
+        {
+          "k": "say",
+          "who": "stranger",
+          "l": [
+            "He hath not chosen."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "He hath not spoken. That is not the same.",
+            "Mark how the candle leans toward his breath."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "stranger",
+          "l": [
+            "Then write him down."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "I never write. I only say it first."
+          ]
+        },
+        {
+          "k": "dir",
+          "t": "Neither looks at thee. And neither, thou observ’st, casts any shadow on the boards at all."
+        }
+      ],
+      "choices": [
+        {
+          "id": "step",
+          "text": "Step forward, and let them see thee listening.",
+          "tag": "courage",
+          "to": "prompter",
+          "goto": "fool",
+          "effects": {
+            "attr": {
+              "courage": 1
+            }
+          }
+        },
+        {
+          "id": "still",
+          "text": "Stay perfectly still, and let the Fool find thee.",
+          "tag": "curiosity",
+          "to": "prompter",
+          "goto": "fool"
+        }
+      ]
+    },
+    "reckoning": {
+      "title": "The Reckoning",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "stranger"
+        ],
+        "candle": "low"
+      },
+      "sound": "bell13",
+      "beats": [
+        {
+          "k": "dir",
+          "t": "The bell beneath the stage tolls once more. The Prompter has come to the centre of the boards, and the Stranger stands beside him; for a moment their outlines merge and part, like a figure in a flawed mirror. The candle burns very low."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou hast walk’d my doors and drawn thy fate in chalk.",
+            "The candle burneth low; the house is held.",
+            "Now say what thou wilt do with what is left."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou gav’st a false name to my other voice,",
+            "And false it was, and yet it did thee well."
+          ],
+          "when": "name_false"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou gav’st no name at all, and keepest it.",
+            "I count that, in this house, a kind of wealth."
+          ],
+          "when": "name_refused"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou didst not look upon the star. That’s rarer",
+            "Than thou dost know, and costlier than it seems."
+          ],
+          "when": "star_unobserved"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou heard’st what was not said for thee. I know.",
+            "The candle knows it too; it leans that way."
+          ],
+          "when": "overheard"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "The Fool hath taken to thee. He takes to few."
+          ],
+          "when": "fool_friend"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou mad’st a star from chart and wish together.",
+            "Take heed: it will not know where it is watched."
+          ],
+          "when": "wrought_star"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "The bell gave answer to thy hand. To mine",
+            "It hath not answered in a hundred years."
+          ],
+          "when": "bell_answered"
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou tor’st a page. The lectern is wounded;",
+            "The Alchemist will count it in her book."
+          ],
+          "when": "page_torn"
+        }
+      ],
+      "choices": [
+        {
+          "id": "shield",
+          "text": "Cup thy hand about the candle, and protect it.",
+          "tag": "courage",
+          "to": "prompter",
+          "goto": [
+            {
+              "when": {
+                "attr": {
+                  "sanity": "<=3"
+                }
+              },
+              "to": "call_drowned"
+            },
+            {
+              "to": "call_kept"
+            }
+          ]
+        },
+        {
+          "id": "snuff",
+          "text": "Pinch out the candle between thy fingers.",
+          "tag": "ambition",
+          "to": "prompter",
+          "goto": "call_snuffed"
+        },
+        {
+          "id": "share",
+          "text": "Offer the flame to the Fool, and let him carry it.",
+          "tag": "compassion",
+          "to": "fool",
+          "goto": "call_shared",
+          "when": "fool_met"
+        },
+        {
+          "id": "unwritten",
+          "text": "Speak a line that is not in the book.",
+          "tag": "defiance",
+          "to": "prompter",
+          "goto": "call_unwritten",
+          "when": {
+            "all": [
+              {
+                "any": [
+                  "name_false",
+                  "name_refused"
+                ]
+              },
+              "star_unobserved"
+            ]
+          }
+        }
+      ]
+    },
+    "call_kept": {
+      "title": "Curtain Call",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter"
+        ],
+        "candle": "kept"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Thou cupp’st thy hand about the little flame. It leans against thy palm like something that has chosen to be warm."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "A hand about a candle is a creed.",
+            "It asks no god; it only asks the wind",
+            "To go the long way round. Remain, and learn",
+            "How much a small thing weighs when it is kept."
+          ]
+        },
+        {
+          "k": "dir",
+          "t": "Overhead the thirteenth toll comes soft as a heartbeat. The curtain, which no one lowers, lowers."
+        }
+      ],
+      "end": {
+        "key": "kept",
+        "title": "The Candle Kept",
+        "line": "Thou kept’st the light, and what it cost."
+      }
+    },
+    "call_snuffed": {
+      "title": "Curtain Call",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter"
+        ],
+        "candle": "snuffed"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Thou pinch’st the wick. It hisses once, and is a thread of smoke. The dark comes in like an audience at last."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "So. Thou hast taken what the play withheld:",
+            "The ending of the light. Observe how loud",
+            "The silence grows when someone makes it his.",
+            "Applaud thyself; it is the only sound."
+          ]
+        },
+        {
+          "k": "dir",
+          "t": "In the wings the Alchemist laughs once, without joy. A hand stills the Fool’s bells."
+        }
+      ],
+      "end": {
+        "key": "snuffed",
+        "title": "The Wick Pinched Out",
+        "line": "Thou took’st the ending of the light."
+      }
+    },
+    "call_shared": {
+      "title": "Curtain Call",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "fool"
+        ],
+        "candle": "shared"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Thou hold’st the flame out to the Fool. He stares at it as at a stranger’s child, then takes it, bells and all, and does not shake."
+        },
+        {
+          "k": "say",
+          "who": "fool",
+          "l": [
+            "A fool is trusted with a thing so small",
+            "He cannot lose it, nor be taught to hold it.",
+            "I’ll hold it wrong, and well. Go on, go on."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Thou gav’st the light to one who cannot own it.",
+            "That is the oldest trick this theatre knows,",
+            "And no one thinks to play it. Curtain, friends."
+          ]
+        }
+      ],
+      "end": {
+        "key": "shared",
+        "title": "The Candle Shared",
+        "line": "Thou gav’st the flame to one who cannot own it."
+      }
+    },
+    "call_unwritten": {
+      "title": "Curtain Call",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter",
+          "stranger"
+        ],
+        "candle": "unwritten"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Thou speak’st a line that is not in the book. Thou dost not know thyself what it will be until it is said. (The line is not printed here. It is thine.)"
+        },
+        {
+          "k": "dir",
+          "t": "The Prompter’s lips are moving, and for the first time they move a breath behind thee."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Behind thee, I am late. In all my nights",
+            "I have not once been late. It is a strange",
+            "And gentle thing. I think that I like it."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "stranger",
+          "l": [
+            "Then write him down."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "No. Let him write himself."
+          ]
+        }
+      ],
+      "end": {
+        "key": "unwritten",
+        "title": "The Unwritten Line",
+        "line": "Thou spok’st what no book held.",
+        "hidden": true
+      }
+    },
+    "call_drowned": {
+      "title": "Curtain Call",
+      "place": "stage",
+      "stage": {
+        "present": [
+          "prompter"
+        ],
+        "candle": "drowned"
+      },
+      "beats": [
+        {
+          "k": "dir",
+          "t": "Thou reach’st to shield the flame, but thy hand shakes so that the shadow of it falls upon the wick and drowns it in its own wax. The dark comes up like water."
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "l": [
+            "Too much was look’d upon; too little trusted.",
+            "The mind, like wax, will take a shape from heat",
+            "And lose it. Rest. The play will wait for thee."
+          ]
+        },
+        {
+          "k": "dir",
+          "t": "Somewhere a bell tolls thirteen, and then, uncertainly, a fourteenth."
+        }
+      ],
+      "end": {
+        "key": "drowned",
+        "title": "The Drowned Wick",
+        "line": "Thou lookedst too long, and the light went under."
+      }
+    }
+  },
+  "grimoire": [
+    {
+      "id": "g_book",
+      "type": "manuscript",
+      "title": "The Prompter’s Book",
+      "when": "act1_begun",
+      "text": "Held shut against his chest. He says its ending is unwritten, and has not once been seen to open it."
+    },
+    {
+      "id": "g_names",
+      "type": "concept",
+      "title": "The Name as Toll",
+      "when": "door_names",
+      "text": "The Stranger takes a name as the price of passage. A true name and a false one both pay, but not at the same rate."
+    },
+    {
+      "id": "g_planets",
+      "type": "symbol",
+      "title": "The Seven Wanderers",
+      "when": "door_bell",
+      "text": "The chart he gave thee has seven pricked points: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn. The seven classical planets, joined by hair-fine lines."
+    },
+    {
+      "id": "g_corr",
+      "type": "concept",
+      "title": "As Above, So Below",
+      "when": "door_bell",
+      "text": "The Hermetic principle of correspondence: a pattern found in the heavens may be found, smaller, in the affairs of men. The bell below the stage counts the same hours as the stars above it."
+    },
+    {
+      "id": "g_thirteen",
+      "type": "symbol",
+      "title": "The Thirteenth Toll",
+      "when": {
+        "any": [
+          "knows_thirteen",
+          "bell_answered"
+        ]
+      },
+      "text": "Twelve are the hours. The thirteenth, the Astronomer says, counts the watcher. Every play needs one, though this play hath none."
+    },
+    {
+      "id": "g_star",
+      "type": "symbol",
+      "title": "The Star That Shines Unwatched",
+      "when": {
+        "any": [
+          "star_seen",
+          "star_unobserved"
+        ]
+      },
+      "text": "A star that exists only when nobody observes it. One may believe it, or look and lose it."
+    },
+    {
+      "id": "g_incantation",
+      "type": "manuscript",
+      "title": "The First Incantation",
+      "when": "lectern_seen",
+      "text": "A sheet pinned open in a hand that slopes the wrong way, bearing a function called transmute."
+    },
+    {
+      "id": "g_code",
+      "type": "code",
+      "title": "transmute(element, intention)",
+      "when": "ran_any",
+      "text": "A function takes arguments and returns one answer. if / else if / else choose among them in order; === compares exactly. Thou hast seen it run, and seen which line answered."
+    },
+    {
+      "id": "g_page",
+      "type": "manuscript",
+      "title": "A Page Torn Away",
+      "when": "page_torn",
+      "text": "Taken from the lectern. The inscription still slopes the wrong way, but now it is thine."
+    },
+    {
+      "id": "g_shadow",
+      "type": "symbol",
+      "title": "The Shadowless",
+      "when": "saw_no_shadow",
+      "text": "Neither the Prompter nor the Stranger casts a shadow upon the boards. Thou hast not said so aloud."
+    },
+    {
+      "id": "g_prompts",
+      "type": "manuscript",
+      "title": "Who Prompts the Prompter?",
+      "when": "fool_secret",
+      "text": "The Fool’s truth, won by a coin. The question is not answered in this slice of the play."
+    }
+  ],
+  "carry": [
+    "act1_begun",
+    "balcony_seen",
+    "name_true",
+    "name_heir",
+    "name_questioned",
+    "key_given",
+    "star_seen",
+    "knows_thirteen",
+    "lectern_seen",
+    "wrought_gold",
+    "wrought_stone",
+    "wrought_name",
+    "wrought_silence",
+    "fool_jest"
+  ]
+}

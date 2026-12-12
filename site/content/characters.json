@@ -1,0 +1,81 @@
+{
+  "player": { "id": "player", "name": "Thou", "epithet": "the part not yet cast", "hue": "player" },
+  "order": ["prompter", "stranger", "astronomer", "alchemist", "fool"],
+  "characters": {
+    "prompter": {
+      "name": "The Prompter",
+      "epithet": "keeper of the unwritten line",
+      "hue": "prompter",
+      "voice": "Measured blank verse; speaks of books, cues and candles; never raises his voice.",
+      "blurb": "He rises from the prompt box of a theatre with no audience, holding a book he will not open.",
+      "temper": { "courage": { "trust": 1 }, "curiosity": { "trust": 1 }, "defiance": { "resentment": 1 }, "deception": { "suspicion": 1 }, "compassion": { "affection": 1 }, "ambition": { "suspicion": 1 } },
+      "facts": [
+        { "when": "role_chosen", "text": "Offered thee eight masks, and sewed four of them shut." },
+        { "when": "overheard", "text": "Speaks with the Stranger as if the two shared one throat." },
+        { "when": "saw_no_shadow", "text": "Casts no shadow upon the boards." },
+        { "when": "fool_secret", "text": "The Fool asks who it is that prompts the Prompter." }
+      ]
+    },
+    "stranger": {
+      "name": "The Stranger",
+      "epithet": "the white mask upon the balcony",
+      "hue": "stranger",
+      "voice": "Riddling couplets; no mouth, yet a voice that arrives from behind the mask.",
+      "blurb": "Leans on the balcony rail and watches the empty benches as if they answered.",
+      "temper": { "courage": { "trust": 1 }, "curiosity": { "affection": 1 }, "defiance": { "fear": 1 }, "deception": { "suspicion": 1, "affection": 1 }, "compassion": { "trust": 1 }, "ambition": { "loyalty": 1 } },
+      "facts": [
+        { "when": "door_names", "text": "Takes a name for his toll, and does not say whether he believes it." },
+        { "when": "overheard", "text": "Said of thee: He hath not chosen." },
+        { "when": "key_given", "text": "Gave thee a brass key, warm as though lately held." }
+      ]
+    },
+    "astronomer": {
+      "name": "The Blind Astronomer",
+      "epithet": "keeper of a star he has never seen",
+      "hue": "astronomer",
+      "voice": "Slow, exact blank verse; every metaphor measured in degrees.",
+      "blurb": "Sits beneath the stage beside the great bell, his telescope aimed at the underside of the boards.",
+      "temper": { "courage": { "affection": 1 }, "curiosity": { "trust": 1 }, "defiance": { "resentment": 1 }, "deception": { "suspicion": 1 }, "compassion": { "affection": 1, "trust": 1 }, "ambition": { "suspicion": 1 } },
+      "facts": [
+        { "when": "star_seen", "text": "His star went out the moment thine eye arrived." },
+        { "when": "star_unobserved", "text": "Holds that a star may shine only while unwatched, and thou hast let it." },
+        { "when": "knows_thirteen", "text": "Says the thirteenth toll counts the watcher, not the hour." }
+      ]
+    },
+    "alchemist": {
+      "name": "The Black Alchemist",
+      "epithet": "who would make memory into matter",
+      "hue": "alchemist",
+      "voice": "Impatient questions in verse; every image is fire, vinegar or iron.",
+      "blurb": "Steps out of the wings smelling of vinegar and hot iron, wiping burnt fingers on a burnt cloth.",
+      "temper": { "courage": { "trust": 1 }, "curiosity": { "affection": 1 }, "defiance": { "resentment": 1 }, "deception": { "affection": 1 }, "compassion": { "suspicion": 1 }, "ambition": { "loyalty": 1 } },
+      "facts": [
+        { "when": "lectern_seen", "text": "Posted the First Incantation upon the lectern, in a hand that slopes the wrong way." },
+        { "when": "page_torn", "text": "Hates a thief of formulae more than a liar." },
+        { "when": "ran_any", "text": "Watched thee speak an intention, and judged the answer." }
+      ]
+    },
+    "fool": {
+      "name": "The Fool",
+      "epithet": "the one part the Prompter cannot school",
+      "hue": "fool",
+      "voice": "Rhymed couplets and puns; appears foolish, may understand everything.",
+      "blurb": "Walks the orchestra rail as if it were a road, in motley of five faded colours.",
+      "temper": { "courage": { "affection": 1 }, "curiosity": { "trust": 1 }, "defiance": { "affection": 1 }, "deception": { "affection": 1, "suspicion": 1 }, "compassion": { "trust": 2, "affection": 1 }, "ambition": { "fear": 1 } },
+      "facts": [
+        { "when": "fool_met", "text": "Holds up the wall, and the wall holds up the Fool." },
+        { "when": "fool_friend", "text": "Took to thee, and takes to few." },
+        { "when": "fool_secret", "text": "Said: ask who prompts the Prompter." }
+      ]
+    }
+  },
+  "attributes": ["wisdom", "ambition", "courage", "deception", "knowledge", "sanity", "fate"],
+  "relationKinds": ["trust", "fear", "affection", "resentment", "loyalty", "suspicion"],
+  "roles": {
+    "prince": { "name": "The Exiled Prince", "attrs": { "ambition": 2, "courage": 1 } },
+    "philosopher": { "name": "The Wandering Philosopher", "attrs": { "wisdom": 2, "knowledge": 1 } },
+    "alchemist": { "name": "The Alchemist", "attrs": { "knowledge": 2, "deception": 1 } },
+    "fool": { "name": "The Fool", "attrs": { "deception": 2, "fate": 1 } }
+  },
+  "baseAttrs": { "wisdom": 3, "ambition": 3, "courage": 3, "deception": 3, "knowledge": 3, "sanity": 7, "fate": 3 }
+}
