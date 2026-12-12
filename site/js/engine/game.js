@@ -1,6 +1,6 @@
 import { test } from './conditions.js';
 import { roll } from './rng.js';
-import { run as runCode, outcomeKey, elementsFor, INTENTIONS } from './codelab.js';
+import { run as runCode, outcomeKey, elementsFor, INTENTIONS, TAMPERS, runTampered } from './codelab.js';
 
 export const SAVE_VERSION = 1;
 
@@ -93,6 +93,17 @@ export class Game {
     const first = !this.state.ran[key];
     if (first) { this.state.ran[key] = true; this.state.flags.ran_any = true; this.apply(outcome.effects); }
     return { result, line, key, first, say: outcome.say, teach: code.teach };
+  }
+  tamper(markId, element, intention) {
+    const code = this.code; if (!code || !code.tamper) throw new Error('no formula to tamper with here');
+    if (!this.state.flags.ran_any) throw new Error('speak the formula once before touching it');
+    if (!TAMPERS.some((t) => t.id === markId)) throw new Error('unknown mark');
+    if (!elementsFor(this.state).includes(element)) throw new Error('unknown element');
+    if (!INTENTIONS.some((i) => i.id === intention)) throw new Error('unknown intention');
+    const r = runTampered(markId, element, intention, code.fn);
+    const key = 'tamper:' + markId, first = !this.state.ran[key];
+    if (first) { this.state.ran[key] = true; this.apply(code.tamper.effects); }
+    return { ...r, first, markId, say: code.tamper.say[markId] };
   }
   progress() {
     const total = Object.values(this.content.scenes).filter((s) => !s.end).length;

@@ -141,3 +141,47 @@ test('save and load round trip, and a corrupt save is refused', () => {
 test('attributes stay within bounds', () => {
   for (let seed = 1; seed <= 300; seed++) { const g = playout(seed); for (const v of Object.values(g.state.attrs)) assert.ok(v >= 0 && v <= 10); for (const r of Object.values(g.state.rel)) for (const v of Object.values(r)) assert.ok(v >= -5 && v <= 5); }
 });
+
+// ---- R2 ----
+import { tamperedSource, runTampered, TAMPERS } from '../../site/js/engine/codelab.js';
+import { stageSVG } from '../../site/js/stage.js';
+function atLectern() { const g = play(fresh(), ['ask', 'fool', 'bell']); play(g, ['trust', 'up', 'lectern', 'speak']); return g; }
+test('tamper: only the shipped marks, one token changed, run for real', () => {
+  const base = TRANSMUTE_SRC.split('\n');
+  for (const t of TAMPERS) {
+    const { src, line } = tamperedSource(t.id), l = src.split('\n');
+    assert.equal(l.length, base.length);
+    assert.deepEqual(l.filter((x, i) => i !== line), base.filter((x, i) => i !== line), 'only one line differs');
+  }
+  assert.equal(runTampered('strict', 'candle', 'silence').result, 'The unfinished work');
+  assert.equal(runTampered('assign', 'candle', 'silence').result, 'A crown of earthly desire', 'assignment makes the branch always taken');
+  assert.equal(runTampered('not', 'candle', 'silence').result, 'A crown of earthly desire');
+  assert.equal(runTampered('not', 'candle', 'gold').result, 'The unfinished work');
+  const b = runTampered('broken', 'candle', 'gold'); assert.equal(b.ok, false); assert.match(b.error, /^SyntaxError/);
+  assert.throws(() => tamperedSource('rm -rf'), /unknown mark/);
+  assert.throws(() => tamperedSource('constructor'), /unknown mark/);
+});
+test('tamper: needs one honest run first, pays out once, rejects bad input', () => {
+  const g = play(fresh(), ['ask', 'fool', 'bell']); play(g, ['trust', 'up', 'lectern', 'speak']);
+  assert.throws(() => g.tamper('assign', 'candle', 'gold'), /speak the formula once/);
+  g.runCode('candle', 'gold');
+  const k = g.state.attrs.knowledge, t1 = g.tamper('assign', 'candle', 'gold');
+  assert.ok(t1.first && t1.ok && g.state.flags.tampered && g.state.attrs.knowledge === Math.min(10, k + 1));
+  const t2 = g.tamper('assign', 'candle', 'gold'); assert.ok(!t2.first); assert.equal(g.state.attrs.knowledge, Math.min(10, k + 1), 'no farming');
+  assert.equal(g.tamper('broken', 'candle', 'gold').ok, false);
+  assert.throws(() => g.tamper('assign', 'crown', 'gold'), /unknown element/);
+  assert.throws(() => g.tamper('assign', 'candle', 'x'), /unknown intention/);
+  const back = fresh(); back.load(g.save()); assert.ok(back.state.flags.tampered, 'tamper survives a save');
+});
+test('stage: each ending and the reckoning are drawn differently', () => {
+  const key = (id) => stageSVG({ place: content.scenes[id].place, ...content.scenes[id].stage });
+  const ends = Object.keys(content.scenes).filter((i) => content.scenes[i].end);
+  assert.equal(new Set(ends.map(key)).size, ends.length, 'five distinct endings');
+  assert.ok(key('reckoning').includes('fig-merged') && !key('reckoning').includes('fig-stranger'), 'merge drawn');
+  assert.ok(!key('balcony').includes('fig-merged'));
+  assert.ok(key('call_unwritten').includes('M6,6 H400') && !key('call_kept').includes('M6,6 H400'), 'only the hidden ending tears the frame');
+  assert.ok(key('call_drowned').includes('#0f2a2a') && !key('call_kept').includes('#0f2a2a'), 'only the drowned ending floods');
+});
+test('broken-metre passage present in each ordinary curtain call', () => {
+  for (const id of ['call_kept', 'call_snuffed', 'call_shared']) assert.ok(content.scenes[id].beats.some((b) => b.broken), id);
+});

@@ -39,3 +39,30 @@ export function outcomeKey(element, intention) {
   if (intention === 'wisdom' && element === 'star_chart') return 'wisdom_star';
   return intention;
 }
+
+// Tampering: the player lays a hand on ONE mark of the shipped function. The marks are a fixed list written here;
+// the engine replaces that single token and runs the result under the same strict-mode Function as the shipped source.
+// Nothing the player types is ever executed: they choose from these marks, they do not supply one.
+export const TAMPER = { line: 1, token: '===' };
+export const TAMPERS = [
+  { id: 'strict', mark: '===', label: '===', note: 'is exactly the same as' },
+  { id: 'assign', mark: '=', label: '=', note: 'becomes what it is given' },
+  { id: 'not', mark: '!==', label: '!==', note: 'is not exactly' },
+  { id: 'broken', mark: '=====', label: '=====', note: 'is nothing the language knows' },
+];
+export function tamperedSource(id, fn = 'transmute') {
+  const t = TAMPERS.find((x) => x.id === id); if (!t) throw new Error('unknown mark: ' + id);
+  const lines = SOURCES[fn].split('\n');
+  if (!lines[TAMPER.line].includes(TAMPER.token)) throw new Error('tamper site moved');
+  lines[TAMPER.line] = lines[TAMPER.line].replace(TAMPER.token, t.mark);
+  return { src: lines.join('\n'), line: TAMPER.line };
+}
+export function runTampered(id, element, intention, fn = 'transmute') {
+  const { src, line } = tamperedSource(id, fn);
+  try {
+    const f = Function('"use strict"; return (' + src + ')')();
+    return { src, line, ok: true, result: f(element, intention) };
+  } catch (e) {
+    return { src, line, ok: false, error: `${e.name}: ${e.message}` };
+  }
+}

@@ -16,6 +16,7 @@ export function focusX(spec) {
   return slots[who]?.[0] ?? 480;
 }
 
+const MERGE_X = 470;
 const rim = (h) => `stroke="${h}" stroke-width="2" stroke-linejoin="round"`;
 function halo(h, cx, cy, r) { return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${h}" opacity=".13"/><circle cx="${cx}" cy="${cy}" r="${r * 0.62}" fill="${h}" opacity=".10"/>`; }
 
@@ -97,6 +98,28 @@ function floor() {
   l += [312, 330, 354, 386].map((y) => `<line x1="0" y1="${y}" x2="960" y2="${y}" stroke="#3a2118" stroke-width="1" opacity=".7"/>`).join('');
   return `<rect x="0" y="300" width="960" height="120" fill="${FLOOR}"/>${l}`;
 }
+FIG.merged = (h1, h2) => `${halo(h1, -14, -150, 70)}${halo(h2, 14, -100, 66)}
+    <path d="M-40,0 C-46,-60 -34,-120 -16,-148 L16,-148 C34,-120 46,-60 40,0 Z" fill="#17100F" stroke="${h2}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-40,0 C-46,-60 -34,-120 -16,-148 L0,-148 L0,0 Z" fill="#1d1415" stroke="${h1}" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-168" rx="16" ry="19" fill="${IVORY}" stroke="${h2}" stroke-width="1.6"/>
+    <path d="M0,-187 A16,19 0 0 0 0,-149 Z" fill="#1D1516" stroke="${h1}" stroke-width="1.4"/>
+    <path d="M2,-172 q4,-3 8,0" fill="none" stroke="#141017" stroke-width="2.2"/><path d="M-9,-170 q9,6 9,6" fill="none" stroke="${h1}" stroke-width="1.4"/>
+    <path d="M0,-146 V0" stroke="${IVORY}" stroke-width="1.2" opacity=".5" stroke-dasharray="4 5"/>`;
+function audience(lit) {
+  let s = '';
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const x = 79 + i * 104 + (r % 2) * 40, y = 392 + r * 9; s += `<circle cx="${x}" cy="${y - 7}" r="${5.5 + r * .6}" fill="${lit ? '#9b8460' : '#17100f'}" stroke="#2a1713"/><rect x="${x - 7}" y="${y - 2}" width="14" height="6" rx="2" fill="${lit ? '#6f5a3c' : '#120b0a'}"/>`; }
+  return `<g>${s}</g>`;
+}
+function flood() {
+  let w = '';
+  for (let i = 0; i < 7; i++) w += `<path d="M0,${340 + i * 11} q60,-7 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0" fill="none" stroke="#7fa6a0" stroke-width="1.3" opacity="${.55 - i * .05}"/>`;
+  return `<rect x="0" y="334" width="960" height="86" fill="#0f2a2a" opacity=".62"/>${w}`;
+}
+function tornFrame() {
+  return `<g fill="none" stroke="${GOLD}"><path d="M6,6 H400 M470,6 H954 V150 M954,200 V414 H560 M500,414 H6 V300 M6,250 V6" stroke-width="5"/>
+    <path d="M16,16 H360 M520,16 H944 M944,230 V404 M16,404 H300 M16,330 V16" stroke-width="1.4" opacity=".75"/>
+    <path d="M400,6 l16,-10 l8,16 l-18,6 Z M954,150 l12,8 l-8,16 l-14,-8 Z M560,414 l-14,6 l-6,-12 l16,-6 Z" fill="${GOLD}" stroke="none" opacity=".85"/></g>`;
+}
 function benches() {
   let s = '';
   for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const y = 392 + r * 9, x = 40 + i * 104 + (r % 2) * 40; s += `<rect x="${x}" y="${y}" width="78" height="8" fill="#0d0809" stroke="#2a1713" stroke-width="1"/>`; }
@@ -154,11 +177,12 @@ function candle(state, spot) {
   }
 }
 
-// The whole picture. `spec` = { place, present, candle, focus, chest }. Returns an SVG string.
+// The whole picture. `spec` = { place, present, candle, focus, chest, merged, audience, flood, breach }. Returns an SVG string.
 export function stageSVG(spec, { viewBox = '0 0 960 420', title = '' } = {}) {
   const place = spec.place || 'stage', slots = SLOTS[place] || SLOTS.stage;
   const present = (spec.present || []).filter((id) => slots[id]);
-  const figs = present.map((id) => { const [x, y, s] = slots[id]; return `<g transform="translate(${x},${y}) scale(${s})" class="fig fig-${id}">${FIG[id](HUE[id])}</g>`; }).join('');
+  const mergeNow = !!spec.merged && present.includes('prompter') && present.includes('stranger');
+  const figs = mergeNow ? `<g transform="translate(${MERGE_X},318)" class="fig fig-merged">${FIG.merged(HUE.prompter, HUE.stranger)}</g>` : present.map((id) => { const [x, y, s] = slots[id]; return `<g transform="translate(${x},${y}) scale(${s})" class="fig fig-${id}">${FIG[id](HUE[id])}</g>`; }).join('');
   const hasPrompter = present.includes('prompter') && place === 'stage';
   const shared = spec.candle === 'shared';
   const foolAt = slots.fool ? [slots.fool[0] + 38, slots.fool[1] - 52] : null;
@@ -176,10 +200,12 @@ export function stageSVG(spec, { viewBox = '0 0 960 420', title = '' } = {}) {
   ${figs}
   ${hasPrompter ? promptBox() : ''}
   ${place === 'stage' ? benches() : ''}
+  ${spec.audience ? audience(spec.audience === 'lit') : ''}
+  ${spec.flood ? flood() : ''}
   ${shared && foolAt ? candle('lit', foolAt) : candle(spec.candle || 'lit', place === 'lectern' ? [480, 340] : place === 'cellar' ? [610, 340] : [480, 326])}
   ${curtains()}
   <rect width="960" height="420" fill="url(#vig)"/>
   ${snuffedDim ? `<rect width="960" height="420" fill="#000" opacity=".5"/>` : ''}
-  ${frame()}
+  ${spec.breach ? tornFrame() : frame()}
 </svg>`;
 }

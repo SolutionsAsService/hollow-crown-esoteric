@@ -841,7 +841,8 @@
             }
           }
         }
-      ]
+      ],
+      "sound": "bell13"
     },
     "bell_end": {
       "title": "The Star Unlooked-At",
@@ -1090,6 +1091,35 @@
             "say": [
               "Nothing? Silence is the hardest thing to read.",
               "The else clause answers: that is how it works."
+            ]
+          }
+        },
+        "tamper": {
+          "effects": {
+            "flags": [
+              "tampered"
+            ],
+            "attr": {
+              "knowledge": 1
+            }
+          },
+          "say": {
+            "strict": [
+              "Thou hast changed nothing, and the work knows it.",
+              "What is exactly itself is still itself."
+            ],
+            "assign": [
+              "Behold: it asks no question. It gives, and then it takes the given for its answer.",
+              "Whatever thou dost bring it, it becomes gold."
+            ],
+            "not": [
+              "Now it turns on everything that is not gold,",
+              "and calls that the whole of the matter."
+            ],
+            "broken": [
+              "the formula does not answer.",
+              "the formula was never a formula.",
+              "the engine says only what it could not read."
             ]
           }
         }
@@ -1430,7 +1460,8 @@
           "prompter",
           "stranger"
         ],
-        "candle": "low"
+        "candle": "low",
+        "merged": true
       },
       "sound": "bell13",
       "beats": [
@@ -1581,7 +1612,8 @@
         "present": [
           "prompter"
         ],
-        "candle": "kept"
+        "candle": "kept",
+        "audience": "lit"
       },
       "beats": [
         {
@@ -1596,6 +1628,16 @@
             "It asks no god; it only asks the wind",
             "To go the long way round. Remain, and learn",
             "How much a small thing weighs when it is kept."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "broken": true,
+          "l": [
+            "The curtain lowers, and I",
+            "am— I am not—",
+            "the line I had is gone. I had it. It was—"
           ]
         },
         {
@@ -1616,7 +1658,8 @@
         "present": [
           "prompter"
         ],
-        "candle": "snuffed"
+        "candle": "snuffed",
+        "audience": "dark"
       },
       "beats": [
         {
@@ -1631,6 +1674,16 @@
             "The ending of the light. Observe how loud",
             "The silence grows when someone makes it his.",
             "Applaud thyself; it is the only sound."
+          ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "broken": true,
+          "l": [
+            "Applaud. Applaud. Ap—",
+            "there is no one to hear the",
+            "I have lost the foot. There is a foot missing."
           ]
         },
         {
@@ -1652,7 +1705,8 @@
           "prompter",
           "fool"
         ],
-        "candle": "shared"
+        "candle": "shared",
+        "audience": "lit"
       },
       "beats": [
         {
@@ -1676,6 +1730,16 @@
             "That is the oldest trick this theatre knows,",
             "And no one thinks to play it. Curtain, friends."
           ]
+        },
+        {
+          "k": "say",
+          "who": "prompter",
+          "broken": true,
+          "l": [
+            "Curtain. Curtain, friends. And yet",
+            "the line",
+            "is longer than the breath I have for it, and I"
+          ]
         }
       ],
       "end": {
@@ -1692,7 +1756,8 @@
           "prompter",
           "stranger"
         ],
-        "candle": "unwritten"
+        "candle": "unwritten",
+        "breach": true
       },
       "beats": [
         {
@@ -1741,7 +1806,8 @@
         "present": [
           "prompter"
         ],
-        "candle": "drowned"
+        "candle": "drowned",
+        "flood": true
       },
       "beats": [
         {
@@ -1872,6 +1938,7 @@
     "wrought_stone",
     "wrought_name",
     "wrought_silence",
-    "fool_jest"
+    "fool_jest",
+    "tampered"
   ]
 }

@@ -202,3 +202,25 @@ dialog form { margin-top: 14px; text-align: right; }
   .tabs .close { display: block; flex: 0 0 auto; min-height: 48px; min-width: 64px; margin-left: auto; background: var(--gold); color: var(--black); border: 0; font-family: var(--sc); font-size: 16px; }
   .code { font-size: 13.5px; }
 }
+
+/* ---- R2: the house loses its composure (every effect is a state or capped motion; contrast and size are a floor, see DESIGN-LOG M10) ---- */
+.broken .line { display: block; }
+.broken .line:nth-child(3) { margin-left: 1.6em; }
+.broken .line:nth-child(4) { margin-left: 3.2em; }
+.broken .line:nth-child(n+5) { margin-left: 4.2em; }
+.san-low .ms .line, .san-low .ms .dir { text-shadow: 1px 0 0 rgba(94, 20, 36, .22); }
+.san-crit .ms .line { transform: skewX(-1.2deg); transform-origin: left center; }
+.attr.frayed .pips i { border-style: dashed; }
+.attr.frayed .pips i.on { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 5px); }
+@keyframes toll { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+#game.toll .play { animation: toll .24s ease-in-out 13; }
+.tamper { margin-top: 14px; }
+.tamper .mark { min-width: 48px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 17px; letter-spacing: .04em; }
+.tamper-out { margin-top: 10px; }
+.engine-err { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; background: #000; color: #A7F0BD; padding: 10px 12px; margin: 4px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; border: 0; border-radius: 0; }
+/* the one place the manuscript's grammar is abandoned: the formula answers in its own typeface, unthemed */
+.bleed { background: #000; color: #A7F0BD; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; padding: 10px 12px; margin: 8px 0; border-radius: 0; }
+.bleed b { display: block; font-weight: 400; color: #7FC796; margin-bottom: 4px; }
+.bleed span { display: block; }
+@media (min-width: 961px) { .play.is-end { grid-template-rows: minmax(250px, 44%) minmax(0, 1fr); } }
+#game { overflow-x: clip; }

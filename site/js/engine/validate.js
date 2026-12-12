@@ -34,6 +34,7 @@ export function validate(content, chars) {
     if (s.code) {
       if (!SOURCES[s.code.fn]) err(`${id}: unknown formula "${s.code.fn}"`);
       for (const r of Object.values(s.code.results || {})) noteFx(r.effects);
+      if (s.code.tamper) { noteFx(s.code.tamper.effects); for (const m of ['strict', 'assign', 'not', 'broken']) if (!s.code.tamper.say?.[m]?.length) err(`${id}: tamper has no answer for mark "${m}"`); }
       for (const k of ['gold', 'wisdom', 'name', 'silence']) if (!s.code.results?.[k]) err(`${id}: formula has no result for "${k}"`);
     }
     const seen = new Set();

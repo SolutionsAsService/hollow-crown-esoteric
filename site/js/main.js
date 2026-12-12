@@ -1,6 +1,6 @@
 import { Game } from './engine/game.js';
 import { test as cond } from './engine/conditions.js';
-import { SOURCES, ELEMENT_LABELS } from './engine/codelab.js';
+import { SOURCES, ELEMENT_LABELS, TAMPERS } from './engine/codelab.js';
 import { stageSVG, focusX } from './stage.js';
 import * as audio from './audio.js';
 
@@ -57,10 +57,12 @@ function continueGame() {
 }
 function persist() { store.set('hc.save', game.save()); for (const e of game.state.endings) if (!meta.endings.includes(e)) meta.endings.push(e); store.set('hc.meta', JSON.stringify(meta)); $('#btn-continue').hidden = false; }
 function resetPage(restore) {
-  ui.shown = 1; ui.rshown = 0; ui.scene = game.state.scene; ui.lab = { element: 'candle', intention: null, out: null }; ui.fresh = true;
+  ui.shown = 1; ui.rshown = 0; ui.scene = game.state.scene; ui.lab = { element: 'candle', intention: null, out: null, ask: false, tam: null }; ui.fresh = true;
   if (restore || prefs.pace === 'page') { ui.shown = 99; ui.rshown = 99; }
 }
-function sceneSound() { if (game.scene.sound === 'bell13') audio.toll(13); }
+function sceneSound() {
+  if (game.scene.sound === 'bell13') { audio.toll(13); const g = $('#game'); g.classList.remove('toll'); void g.offsetWidth; g.classList.add('toll'); setTimeout(() => g.classList.remove('toll'), 3200); }
+}
 
 /* ---------- the stage ---------- */
 function fitStage() {
@@ -69,7 +71,7 @@ function fitStage() {
   const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
   const vw = Math.min(960, Math.max(300, 420 * (w / h))), cx = focusX({ place: game.scene.place, ...game.scene.stage });
   const x = Math.max(0, Math.min(960 - vw, cx - vw / 2));
-  if (vw >= 960) { const vh = Math.min(420, 960 * (h / w)), y0 = Math.max(0, Math.min(420 - vh, 188 - vh / 2)); svg.setAttribute('viewBox', `0 ${y0} 960 ${vh}`); }
+  if (vw >= 960) { const vh = Math.min(420, 960 * (h / w)), y0 = Math.max(0, Math.min(420 - vh, (game.scene.end ? 262 : 188) - vh / 2)); svg.setAttribute('viewBox', `0 ${y0} 960 ${vh}`); }
   else svg.setAttribute('viewBox', `${x} 0 ${vw} 420`);
   svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
 }
@@ -84,7 +86,7 @@ function drawStage() {
 /* ---------- the manuscript ---------- */
 const hueVar = (id) => `style="--spk:var(--p-${id === 'player' ? 'player' : id})"`;
 function beatHTML(b, fresh) {
-  const cls = 'beat' + (fresh ? ' fresh' : '');
+  const cls = 'beat' + (fresh ? ' fresh' : '') + (b.broken ? ' broken' : '');
   if (b.k === 'dir') return `<p class="${cls} dir">${esc(b.t)}</p>`;
   if (b.k === 'say') return `<div class="${cls} speech" ${hueVar(b.who)}><span class="who">${esc(chars.characters[b.who].name)}</span>${b.l.map((l) => `<span class="line">${esc(l)}</span>`).join('')}</div>`;
   if (b.k === 'code') return `<div class="${cls} lab"><h3>The Inscription</h3><pre class="code" aria-label="The formula, as written">${codeHTML(SOURCES[b.id])}</pre></div>`;
@@ -99,6 +101,8 @@ function codeHTML(src, hit = -1) {
 function render() {
   const g = game, s = g.state, sc = g.scene;
   if (ui.scene !== s.scene) resetPage();
+  { const sn = s.attrs.sanity, gm = $('#game'); gm.classList.toggle('san-low', sn <= 4); gm.classList.toggle('san-crit', sn <= 2); }
+  document.querySelector('.play').classList.toggle('is-end', !!sc.end);
   drawStage();
   $('#pb-where').textContent = `Act I · ${content.name} · ${sc.title}`;
   const { seen, total } = g.progress();
@@ -146,23 +150,36 @@ function render() {
 }
 
 function labHTML() {
-  const g = game, opt = g.codeOptions(), L = ui.lab, hit = L.out ? L.out.line : -1;
+  const g = game, opt = g.codeOptions(), L = ui.lab, hit = L.out ? L.out.line : -1, T = L.tam;
   const el = opt.elements.map((e) => `<button class="chip" type="button" data-el="${e}" aria-pressed="${L.element === e}">${esc(ELEMENT_LABELS[e] || e)}</button>`).join('');
   const it = opt.intentions.map((i) => `<button class="chip" type="button" data-in="${i.id}" aria-pressed="${L.intention === i.id}">${esc(i.label)}</button>`).join('');
-  let out = '';
+  let out = '', tam = '';
   if (L.out) {
     const o = L.out;
     out = `<div class="lab-out" role="status"><p class="note">transmute(“${esc(L.element)}”, “${esc(L.intention)}”) returns</p><p class="res">${esc(o.result)}</p>
       ${o.first ? '' : '<p class="note">Thou hast asked this before: the work answers the same, and pays out no more.</p>'}
       <div class="say"><b>${esc(chars.characters.alchemist.name)}</b>${o.say.map((l) => `<span class="line">${esc(l)}</span>`).join('')}</div>
-      <p class="note">What the code did, line by line</p><ul class="teach">${o.teach.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+      ${L.ask ? `<p class="note">What the code did, line by line</p><ul class="teach">${o.teach.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<button class="btn" type="button" id="ask">Ask the Alchemist what it did</button>'}</div>`;
+    if (g.code.tamper) {
+      const marks = TAMPERS.map((t) => `<button class="chip mark" type="button" data-mark="${t.id}" aria-pressed="${T && T.markId === t.id}" aria-label="Change the mark to ${esc(t.label)}, which ${esc(t.note)}">${esc(t.label)}</button>`).join('');
+      let tout = '';
+      if (T) {
+        const lines = T.src.split('\n').map((l, i) => `<span class="ln${i === T.line ? ' hit' : ''}">${esc(l) || ' '}</span>`).join('');
+        tout = `<div class="tamper-out" role="status"><pre class="code bleed-code" aria-label="The formula, with one mark changed">${lines}</pre>
+          ${T.ok ? `<p class="note">It runs, and returns</p><p class="res">${esc(T.result)}</p>` : `<p class="note">The engine, in its own words:</p><pre class="engine-err">${esc(T.error)}</pre>`}
+          <div class="bleed"><b>the formula</b>${T.say.map((l) => `<span>${esc(l)}</span>`).join('')}</div>
+          ${T.first ? '' : '<p class="note">Thou hast tried this mark before.</p>'}</div>`;
+      }
+      tam = `<fieldset class="tamper"><legend>Or lay a hand on the formula: change one mark</legend>
+        <p class="note">Only the mark on the second line can be changed, and only to one of these. Each is run for real; none is ever typed.</p><div class="chips">${marks}</div>${tout}</fieldset>`;
+    }
   }
   return `<div class="lab"><h3>The Code Laboratory</h3>
-    <p class="sandbox-note">This is the real function, run exactly as written. Nothing thou typest is ever executed; thou choosest only what to hand it.</p>
+    <p class="sandbox-note">This is the real function, run exactly as written. Nothing thou typest is ever executed; thou choosest only from what the game offers.</p>
     <pre class="code" aria-label="The formula, as written">${codeHTML(SOURCES[g.code.fn], hit)}</pre>
     <fieldset><legend>The element thou handest it</legend><div class="chips">${el}</div></fieldset>
     <fieldset><legend>The intention thou speakest</legend><div class="chips">${it}</div></fieldset>
-    <button class="btn primary" type="button" id="run" ${L.intention ? '' : 'disabled'}>Speak it</button>${out}</div>`;
+    <button class="btn primary" type="button" id="run" ${L.intention ? '' : 'disabled'}>Speak it</button>${out}${tam}</div>`;
 }
 function endHTML() {
   const sc = game.scene, seenKeys = new Set(meta.endings.concat(game.state.endings));
@@ -178,7 +195,7 @@ function renderSide() {
   const g = game, s = g.state;
   const role = s.role ? chars.roles[s.role].name : 'Not yet cast';
   const met = chars.order.filter((id) => Object.keys(s.visited).some((sid) => (sceneOf(sid).stage.present || []).includes(id)));
-  const attrs = chars.attributes.map((a) => `<div class="attr"><span class="name">${a}</span><span class="pips" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < s.attrs[a] ? 'on' : ''}"></i>`).join('')}</span><span class="n">${s.attrs[a]}</span></div>`).join('');
+  const attrs = chars.attributes.map((a) => `<div class="attr a-${a}${a === 'sanity' && s.attrs.sanity <= 4 ? ' frayed' : ''}"><span class="name">${a}</span><span class="pips" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < s.attrs[a] ? 'on' : ''}"></i>`).join('')}</span><span class="n">${s.attrs[a]}</span></div>`).join('');
   const rels = met.map((id) => {
     const r = s.rel[id], bits = chars.relationKinds.filter((k) => r[k] !== 0).map((k) => `${k} ${r[k] > 0 ? '+' : ''}${r[k]}`);
     return `<div class="rel" style="--spk:var(--c-${chars.characters[id].hue})"><b>${esc(chars.characters[id].name)}</b><div class="chips2">${bits.length ? bits.map((b) => `<span>${b}</span>`).join('') : '<span class="muted">no settled feeling yet</span>'}</div></div>`;
@@ -223,7 +240,9 @@ function wire() {
     if (b.dataset.adv) advance(b.dataset.adv);
     else if (b.dataset.el) { ui.lab.element = b.dataset.el; ui.fresh = false; render(); }
     else if (b.dataset.in) { ui.lab.intention = b.dataset.in; ui.fresh = false; render(); }
-    else if (b.id === 'run') { ui.lab.out = game.runCode(ui.lab.element, ui.lab.intention); persist(); ui.fresh = false; render(); $('.lab-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
+    else if (b.id === 'ask') { ui.lab.ask = true; ui.fresh = false; render(); }
+    else if (b.dataset.mark) { ui.lab.tam = game.tamper(b.dataset.mark, ui.lab.element, ui.lab.intention); persist(); ui.fresh = false; render(); $('.tamper-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
+    else if (b.id === 'run') { ui.lab.out = game.runCode(ui.lab.element, ui.lab.intention); ui.lab.tam = null; persist(); ui.fresh = false; render(); $('.lab-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
   });
   $('#choices').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
