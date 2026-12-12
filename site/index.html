@@ -38,7 +38,7 @@
 <section id="game" class="screen" hidden>
   <header class="playbill" aria-label="Playbill">
     <div class="pb-title"><span class="pb-mark">The Hollow Crown</span><span class="pb-where" id="pb-where"></span></div>
-    <div class="pb-prog" id="pb-prog" aria-label="Progress"></div>
+    <div class="pb-prog" id="pb-prog" role="img" aria-label="Progress"></div>
     <div class="pb-tools">
       <button class="icon" id="btn-settings" type="button" aria-haspopup="dialog">Settings</button>
       <button class="icon" id="btn-home" type="button">Title</button>
@@ -48,7 +48,7 @@
   <main class="play">
     <section class="stage" aria-label="The Stage"><div id="stage-art"></div></section>
     <section class="ms" id="ms" tabindex="-1" aria-label="The Manuscript">
-      <div class="ms-scroll" id="ms-scroll"><div class="page" id="page" aria-live="polite"></div></div>
+      <div id="sr" class="sr-only" role="status" aria-live="polite"></div><div class="ms-scroll" id="ms-scroll"><div class="page" id="page" aria-live="polite"></div></div>
       <div class="choices" id="choices" role="group" aria-label="What will you do?"></div>
     </section>
   </main>

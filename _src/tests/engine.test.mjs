@@ -169,6 +169,8 @@ test('tamper: needs one honest run first, pays out once, rejects bad input', () 
   assert.ok(t1.first && t1.ok && g.state.flags.tampered && g.state.attrs.knowledge === Math.min(10, k + 1));
   const t2 = g.tamper('assign', 'candle', 'gold'); assert.ok(!t2.first); assert.equal(g.state.attrs.knowledge, Math.min(10, k + 1), 'no farming');
   assert.equal(g.tamper('broken', 'candle', 'gold').ok, false);
+  for (const m of ['not', 'strict']) g.tamper(m, 'candle', 'gold');
+  assert.equal(g.state.attrs.knowledge, Math.min(10, k + 1), 'four marks, one payout in total');
   assert.throws(() => g.tamper('assign', 'crown', 'gold'), /unknown element/);
   assert.throws(() => g.tamper('assign', 'candle', 'x'), /unknown intention/);
   const back = fresh(); back.load(g.save()); assert.ok(back.state.flags.tampered, 'tamper survives a save');
@@ -184,4 +186,10 @@ test('stage: each ending and the reckoning are drawn differently', () => {
 });
 test('broken-metre passage present in each ordinary curtain call', () => {
   for (const id of ['call_kept', 'call_snuffed', 'call_shared']) assert.ok(content.scenes[id].beats.some((b) => b.broken), id);
+});
+test('the formula bleeds into the Reckoning only after the player has tampered', () => {
+  const g = fresh(); g.enter('reckoning');
+  assert.ok(!g.beats().some((b) => b.k === 'bleed'));
+  g.state.flags.tampered = true;
+  assert.ok(g.beats().some((b) => b.k === 'bleed'));
 });

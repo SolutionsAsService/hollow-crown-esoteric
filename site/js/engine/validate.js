@@ -19,6 +19,7 @@ export function validate(content, chars) {
     if (b.k === 'say') { char(b.who, `${where} beat ${i}`); if (!b.l?.length) err(`${where} beat ${i}: speech has no lines`); }
     else if (b.k === 'dir') { if (!b.t) err(`${where} beat ${i}: empty direction`); }
     else if (b.k === 'code') { if (!SOURCES[b.id]) err(`${where} beat ${i}: unknown formula "${b.id}"`); }
+    else if (b.k === 'bleed') { if (!b.l?.length) err(`${where} beat ${i}: bleed has no lines`); }
     else err(`${where} beat ${i}: unknown beat kind "${b.k}"`);
     noteCond(b.when);
   });

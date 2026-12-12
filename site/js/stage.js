@@ -107,7 +107,7 @@ FIG.merged = (h1, h2) => `${halo(h1, -14, -150, 70)}${halo(h2, 14, -100, 66)}
     <path d="M0,-146 V0" stroke="${IVORY}" stroke-width="1.2" opacity=".5" stroke-dasharray="4 5"/>`;
 function audience(lit) {
   let s = '';
-  for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const x = 79 + i * 104 + (r % 2) * 40, y = 392 + r * 9; s += `<circle cx="${x}" cy="${y - 7}" r="${5.5 + r * .6}" fill="${lit ? '#9b8460' : '#17100f'}" stroke="#2a1713"/><rect x="${x - 7}" y="${y - 2}" width="14" height="6" rx="2" fill="${lit ? '#6f5a3c' : '#120b0a'}"/>`; }
+  for (let r = 0; r < 3; r++) for (let i = 0; i < (r % 2 ? 8 : 9); i++) { const x = 79 + i * 104 + (r % 2) * 40, y = 392 + r * 9; s += `<circle cx="${x}" cy="${y - 7}" r="${5.5 + r * .6}" fill="${lit ? '#9b8460' : '#17100f'}" stroke="#2a1713"/><rect x="${x - 7}" y="${y - 2}" width="14" height="6" rx="2" fill="${lit ? '#6f5a3c' : '#120b0a'}"/>`; }
   return `<g>${s}</g>`;
 }
 function flood() {
@@ -125,7 +125,7 @@ function benches() {
   for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const y = 392 + r * 9, x = 40 + i * 104 + (r % 2) * 40; s += `<rect x="${x}" y="${y}" width="78" height="8" fill="#0d0809" stroke="#2a1713" stroke-width="1"/>`; }
   return `<g opacity=".95">${s}</g>`;
 }
-function backdrop(place) {
+function backdrop(place, spec) {
   if (place === 'cellar') {
     let a = '';
     for (let i = 0; i < 5; i++) a += `<path d="M${100 + i * 190},300 V150 Q${100 + i * 190 + 95},70 ${100 + i * 190 + 190},150 V300" fill="none" stroke="#3a2418" stroke-width="12"/>`;
@@ -150,7 +150,7 @@ function backdrop(place) {
   }
   // stage: the painted moon over a desolate kingdom, and the balcony
   return `<rect x="0" y="0" width="960" height="300" fill="#0c080a"/>
-    <circle cx="470" cy="118" r="58" fill="#D9CDA8" opacity=".9"/><circle cx="486" cy="104" r="50" fill="#0c080a" opacity=".18"/>
+    <g transform="translate(${(spec && spec.moonX) ? spec.moonX - 470 : 0},34)"><circle cx="470" cy="118" r="58" fill="#D9CDA8" opacity=".9"/><circle cx="486" cy="104" r="50" fill="#0c080a" opacity=".18"/></g>
     <path d="M150,300 V240 L176,196 L204,240 V268 L250,268 V214 L282,172 L314,214 V300 M610,300 V250 L636,214 L662,250 V300" fill="#120a0c" stroke="#2a1a1c" stroke-width="2"/>
     <path d="M0,258 Q140,228 280,262 T560,254 T820,262 T960,250 V300 H0 Z" fill="#100809"/>
     <g transform="translate(-90,28)"><rect x="690" y="176" width="200" height="14" fill="#2b170f" stroke="${GOLD}" stroke-width="2"/>
@@ -195,7 +195,7 @@ export function stageSVG(spec, { viewBox = '0 0 960 420', title = '' } = {}) {
     <radialGradient id="vig" cx=".5" cy=".62" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
   </defs>
   <rect width="960" height="420" fill="${BLACK}"/>
-  ${backdrop(place)}
+  ${backdrop(place, spec)}
   ${place === 'stage' ? floor() : place === 'cellar' ? `<rect x="0" y="300" width="960" height="120" fill="#120b09"/><path d="M0,330 H960 M0,368 H960" stroke="#2a1812" stroke-width="1.2"/>` : floor()}
   ${figs}
   ${hasPrompter ? promptBox() : ''}

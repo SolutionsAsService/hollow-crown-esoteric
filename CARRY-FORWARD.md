@@ -5,3 +5,10 @@
 - A printed palette figure is only reproducible if the script reads the stylesheet; a hand-copied hex table went stale once (prompter, fool).
 - A random-playout test cannot prove an ending that needs 4 of 5 specific choices; use a scripted path.
 - Playwright run from a scratch script needs `createRequire(<npm root -g>/)`.
+- A `min-content` fieldset inside a `white-space: pre` code block widens its whole column, and `scrollIntoView` then scrolls the inner container sideways; the document `scrollWidth` stays 0 while the visible block sits 50px short of the edge. Measure each inner scroll region (`scrollWidth - clientWidth`), not only the document (`.lab fieldset{min-width:0}`, `.ms-scroll{overflow-x:hidden}`).
+- Rebuilding a panel with `innerHTML` drops keyboard focus to `<body>` unless the focused control is found again by a data attribute or id after render; a probe that presses Enter and reads `document.activeElement` fails on the old build (4 assertions) and passes on the new.
+- A burgundy focus outline (#5E1424) on the dark-green lab ground (#0F1B18) is about 1.3:1; a gold outline (#F0B93A) is 9.83:1. Focus colour is per ground, not global.
+- A forced-colors background fill must set `forced-color-adjust: none` or it is replaced by Canvas and every filled pip reads empty.
+- A one-time payout keyed on a composite id ("tamper:" + mark) pays once per variant: key it on the effect, not the variant.
+- A 1.2 degree skew is invisible at 16px text; 2.4 and 1.8 degrees on alternating lines, plus a 2px ghost shadow, is visible without costing contrast.
+- `viewBox` crop centre differs for the endings (262) and the play scenes (188); a taller stage row (250px min) is needed for the audience row to show.

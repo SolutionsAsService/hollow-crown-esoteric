@@ -102,7 +102,8 @@ export class Game {
     if (!INTENTIONS.some((i) => i.id === intention)) throw new Error('unknown intention');
     const r = runTampered(markId, element, intention, code.fn);
     const key = 'tamper:' + markId, first = !this.state.ran[key];
-    if (first) { this.state.ran[key] = true; this.apply(code.tamper.effects); }
+    if (first) this.state.ran[key] = true;
+    if (!this.state.ran.tamper) { this.state.ran.tamper = true; this.apply(code.tamper.effects); } // the payout is once per game, not once per mark
     return { ...r, first, markId, say: code.tamper.say[markId] };
   }
   progress() {

@@ -33,7 +33,7 @@ async function boot() {
   if (params.has('begin')) newGame();
 }
 function fitTitle() {
-  const el = $('#title-art'); if (!el.firstChild) el.innerHTML = stageSVG({ place: 'stage', present: [], candle: 'lit' }, { title: 'An empty theatre: a lit candle on bare boards beneath a painted moon' });
+  const el = $('#title-art'); if (!el.firstChild) el.innerHTML = stageSVG({ place: 'stage', present: [], candle: 'lit', moonX: 245 }, { title: 'An empty theatre: a lit candle on bare boards beneath a painted moon' });
   const svg = el.firstChild, narrow = innerWidth <= 700;
   svg.setAttribute('viewBox', narrow ? '240 0 480 420' : '0 0 960 420');
   svg.setAttribute('preserveAspectRatio', narrow ? 'xMidYMid meet' : 'xMidYMax slice');
@@ -89,6 +89,7 @@ function beatHTML(b, fresh) {
   const cls = 'beat' + (fresh ? ' fresh' : '') + (b.broken ? ' broken' : '');
   if (b.k === 'dir') return `<p class="${cls} dir">${esc(b.t)}</p>`;
   if (b.k === 'say') return `<div class="${cls} speech" ${hueVar(b.who)}><span class="who">${esc(chars.characters[b.who].name)}</span>${b.l.map((l) => `<span class="line">${esc(l)}</span>`).join('')}</div>`;
+  if (b.k === 'bleed') return `<div class="${cls} bleed"><b>the formula</b>${b.l.map((l) => `<span>${esc(l)}</span>`).join('')}</div>`;
   if (b.k === 'code') return `<div class="${cls} lab"><h3>The Inscription</h3><pre class="code" aria-label="The formula, as written">${codeHTML(SOURCES[b.id])}</pre></div>`;
   return '';
 }
@@ -128,6 +129,9 @@ function render() {
   else if (sc.code) html += labHTML();
   if (isEnd && allShown) html += endHTML();
   if (advance) html += `<div class="advance"><span class="hint">${prefs.pace === 'beat' ? 'Space or Enter' : ''}</span><button class="btn" type="button" data-adv="${advance.act}" id="adv">${advance.label} ▸</button></div>`;
+  const a = document.activeElement, inPage = a && $('#page').contains(a);
+  const refocus = inPage && a.dataset ? (a.dataset.el ? `[data-el="${a.dataset.el}"]` : a.dataset.in ? `[data-in="${a.dataset.in}"]` : a.dataset.mark ? `[data-mark="${a.dataset.mark}"]` : a.id ? '#' + a.id : '') : '';
+  $('#page').setAttribute('aria-live', ui.lab.out ? 'off' : 'polite'); // in the lab, results are announced once through #sr, not by re-reading the rebuilt page
   $('#page').innerHTML = html;
 
   // The choice panel
@@ -146,6 +150,7 @@ function render() {
   const sc2 = $('#ms-scroll'), toTop = ui.keepTop;
   if (ui.fresh) requestAnimationFrame(() => { sc2.scrollTo({ top: toTop ? 0 : sc2.scrollHeight, behavior: prefs.motion && !toTop ? 'smooth' : 'auto' }); });
   const adv = $('#adv'); if (adv && ui.focusAdv) adv.focus({ preventScroll: true });
+  else if (refocus) ($(refocus) || $('#run') || $('#adv'))?.focus({ preventScroll: true });
   ui.focusAdv = false; ui.keepTop = false;
 }
 
@@ -156,16 +161,16 @@ function labHTML() {
   let out = '', tam = '';
   if (L.out) {
     const o = L.out;
-    out = `<div class="lab-out" role="status"><p class="note">transmute(“${esc(L.element)}”, “${esc(L.intention)}”) returns</p><p class="res">${esc(o.result)}</p>
+    out = `<div class="lab-out" ><p class="note">transmute(“${esc(L.element)}”, “${esc(L.intention)}”) returns</p><p class="res">${esc(o.result)}</p>
       ${o.first ? '' : '<p class="note">Thou hast asked this before: the work answers the same, and pays out no more.</p>'}
       <div class="say"><b>${esc(chars.characters.alchemist.name)}</b>${o.say.map((l) => `<span class="line">${esc(l)}</span>`).join('')}</div>
       ${L.ask ? `<p class="note">What the code did, line by line</p><ul class="teach">${o.teach.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<button class="btn" type="button" id="ask">Ask the Alchemist what it did</button>'}</div>`;
     if (g.code.tamper) {
-      const marks = TAMPERS.map((t) => `<button class="chip mark" type="button" data-mark="${t.id}" aria-pressed="${T && T.markId === t.id}" aria-label="Change the mark to ${esc(t.label)}, which ${esc(t.note)}">${esc(t.label)}</button>`).join('');
+      const marks = TAMPERS.map((t) => `<button class="chip mark" type="button" data-mark="${t.id}" aria-pressed="${T && T.markId === t.id}" aria-label="Change the mark to ${esc(t.label)}">${esc(t.label)}</button>`).join('');
       let tout = '';
       if (T) {
         const lines = T.src.split('\n').map((l, i) => `<span class="ln${i === T.line ? ' hit' : ''}">${esc(l) || ' '}</span>`).join('');
-        tout = `<div class="tamper-out" role="status"><pre class="code bleed-code" aria-label="The formula, with one mark changed">${lines}</pre>
+        tout = `<div class="tamper-out"><pre class="code bleed-code" aria-label="The formula, with one mark changed">${lines}</pre>
           ${T.ok ? `<p class="note">It runs, and returns</p><p class="res">${esc(T.result)}</p>` : `<p class="note">The engine, in its own words:</p><pre class="engine-err">${esc(T.error)}</pre>`}
           <div class="bleed"><b>the formula</b>${T.say.map((l) => `<span>${esc(l)}</span>`).join('')}</div>
           ${T.first ? '' : '<p class="note">Thou hast tried this mark before.</p>'}</div>`;
@@ -184,7 +189,7 @@ function labHTML() {
 function endHTML() {
   const sc = game.scene, seenKeys = new Set(meta.endings.concat(game.state.endings));
   const ends = Object.values(content.scenes).filter((s) => s.end);
-  const list = ends.map((e) => `<li><span>${seenKeys.has(e.end.key) ? esc(e.end.title) : e.end.hidden ? '? ? ?' : 'not yet seen'}</span><span class="seen">${seenKeys.has(e.end.key) ? 'seen' : ''}</span></li>`).join('');
+  const list = ends.filter((e) => seenKeys.has(e.end.key)).map((e) => `<li><span>${esc(e.end.title)}</span><span class="seen">seen</span></li>`).join('');
   return `<div class="curtain"><p class="scene-head">Curtain</p><p class="big">${esc(sc.end.title)}</p><p class="line-end">${esc(sc.end.line)}</p>
     <ul class="calls" aria-label="Curtain calls">${list}</ul><p class="scene-head">${[...seenKeys].length} of ${ends.length} curtain calls seen</p>
     <div class="next-act"><b>${esc(content.next.title)} · ${esc(content.next.name)}.</b> ${esc(content.next.note)} Thy ledger is what Act II will inherit.</div></div>`;
@@ -234,6 +239,7 @@ function choose(id) {
   game.choose(id); persist(); ui.rshown = prefs.pace === 'page' ? 99 : 1; ui.fresh = true; ui.focusAdv = true; render();
   if (!game.state.pending.reaction.length) advance('turn');
 }
+const say = (t) => { const r = $('#sr'); r.textContent = ''; setTimeout(() => { r.textContent = t; }, 30); };
 function wire() {
   $('#page').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -241,8 +247,8 @@ function wire() {
     else if (b.dataset.el) { ui.lab.element = b.dataset.el; ui.fresh = false; render(); }
     else if (b.dataset.in) { ui.lab.intention = b.dataset.in; ui.fresh = false; render(); }
     else if (b.id === 'ask') { ui.lab.ask = true; ui.fresh = false; render(); }
-    else if (b.dataset.mark) { ui.lab.tam = game.tamper(b.dataset.mark, ui.lab.element, ui.lab.intention); persist(); ui.fresh = false; render(); $('.tamper-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
-    else if (b.id === 'run') { ui.lab.out = game.runCode(ui.lab.element, ui.lab.intention); ui.lab.tam = null; persist(); ui.fresh = false; render(); $('.lab-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
+    else if (b.dataset.mark) { ui.lab.tam = game.tamper(b.dataset.mark, ui.lab.element, ui.lab.intention); say(ui.lab.tam.ok ? `With the mark changed, it returns: ${ui.lab.tam.result}.` : `With the mark changed, the engine reports ${ui.lab.tam.error}.`); persist(); ui.fresh = false; render(); $('.tamper-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
+    else if (b.id === 'run') { ui.lab.out = game.runCode(ui.lab.element, ui.lab.intention); ui.lab.tam = null; say(`The formula returns: ${ui.lab.out.result}.`); persist(); ui.fresh = false; render(); $('.lab-out')?.scrollIntoView({ block: 'nearest', behavior: prefs.motion ? 'smooth' : 'auto' }); }
   });
   $('#choices').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;

@@ -1548,6 +1548,15 @@
             "The Alchemist will count it in her book."
           ],
           "when": "page_torn"
+        },
+        {
+          "k": "bleed",
+          "when": "tampered",
+          "l": [
+            "the formula, once altered, has not been restored.",
+            "it is still answering the question thou didst change.",
+            "the candle burns very low. (low: a string, not a number.)"
+          ]
         }
       ],
       "choices": [

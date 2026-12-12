@@ -130,10 +130,98 @@ Depends on: M4. Anchors: Breaker "Complexity and Contradiction in Architecture (
 Depends on: M3. Anchors: Breaker "Manifesto of Surrealism (André Breton)"; counterpoint "The Art of Looking Sideways (Alan Fletcher)". Intent: the player meets the unexplained function and its answer first (Shklovsky F2); the three explaining lines appear only when asked. Rejected: removing the teaching (the master prompt wants code to be learnt); a tooltip per token (hover only, fails the Mobile Floor). Consequence: one more tap for learners. Fence: the rule broken is "explain before you confound"; it exists so the player is not lost, and the button keeps the explanation one tap away.
 
 ## Move M8: Lay a hand on the formula (tamper)  (BREAK, S4 candidate)
-Depends on: M3, M7. Anchors: Breaker "Manifesto of Surrealism (André Breton)" pushed; dotted edge Breton -.-> "The Art of Looking Sideways (Alan Fletcher)" applied: the verse answers in the code's own voice. Intent: the player changes one mark of the real function and watches the real engine answer or fail (Shklovsky F3). Safety: the player picks from marks the game ships (`===`, `=`, `!==`, and one broken form); the engine builds the source by replacing that one token and runs it with the same strict-mode `Function` as the shipped source; no typed text is ever executed. The broken form shows the engine's own SyntaxError. Rejected: a free text box (executes player code, out of MVP safety); a simulated error message (dishonest). Consequence: the sandbox note must still be true; first tamper sets flag `tampered` (carried to later acts) and one point of Knowledge. Fence: "the game never lets you break the game"; the break happens inside a sandbox the game built. Frontier effect: a validator rule and tests for the whitelist.
+Depends on: M3, M7. Anchors: Breaker "Manifesto of Surrealism (André Breton)" pushed; dotted edge Breton -.-> "The Art of Looking Sideways (Alan Fletcher)" applied: the verse answers in the code's own voice. Intent: the player changes one mark of the real function and watches the real engine answer or fail (Shklovsky F3). Safety: the player picks from marks the game ships (`===`, `=`, `!==`, and one broken form); the engine builds the source by replacing that one token and runs it with the same strict-mode `Function` as the shipped source; no typed text is ever executed. The broken form shows the engine's own SyntaxError. Rejected: a free text box (executes player code, out of MVP safety); a simulated error message (dishonest). Consequence: the sandbox note must still be true; the first tamper of the game sets flag `tampered` (carried to later acts) and pays one point of Knowledge, once per game (Cairo R2 found it paid once per mark, up to four; fixed and tested). Fence: "the game never lets you break the game"; the break happens inside a sandbox the game built. Frontier effect: a validator rule and tests for the whitelist.
 
 ## Move M9: Code bleeds into the verse  (BREAK)
 Depends on: M8. Anchors: Breaker "Manifesto of Surrealism (André Breton)". Intent: after a tamper the Alchemist's answer is set in a monospaced, unthemed, square block outside the manuscript's typography (Shklovsky F1): the stage grammar broken once. Contrast measured (>=7:1), text >=12px. Rejected: red error colour (reads as a UI alert, not a break). Fence: the manuscript style is the rule; this is the only place it is abandoned.
 
 ## Move M10: The house loses its composure  (BREAK)
-Depends on: M4. Anchors: Breaker "Complexity and Contradiction in Architecture (Robert Venturi)"; Stance "Beauty (Stefan Sagmeister, Jessica Walsh)". Intent (Nietzsche F2, F4, F5): (a) the bell scene tolls the UI thirteen times (a 2px sway, off under reduced motion and the in-game Animation switch); (b) at Sanity <=4 the manuscript lines carry a ghost shadow and the Ledger's Sanity bar frays (dashed pips), at <=2 the lines also skew by 0.4 degrees; no animation, so it is a state not an effect; (c) the three ordinary curtain calls each end on one broken-metre passage (a prompter's line that stops mid-foot). Rejected: scrambling letters (fails Inclusion: unreadable to a screen reader and to Mace's seat); hiding the numerals (hides information the player needs). Consequence: legibility is traded for atmosphere only at the cost of a measured floor: contrast and size must hold at Sanity 1. Fence: the rule that the page stays readable is a floor, not a style; the effect is capped by it.
+Depends on: M4. Anchors: Breaker "Complexity and Contradiction in Architecture (Robert Venturi)"; Stance "Beauty (Stefan Sagmeister, Jessica Walsh)". Intent (Nietzsche F2, F4, F5): (a) the bell scene tolls the UI thirteen times (a 2px sway, off under reduced motion and the in-game Animation switch); (b) at Sanity <=4 the manuscript lines carry a ghost shadow and the Ledger's Sanity bar frays (dashed pips), at <=2 the lines also skew (odd lines -2.4, even lines +1.8 degrees, set after Sontag, Nietzsche and Gombrich could not see the first 1.2 degree skew) and the stage art tilts 1.4 degrees; no animation, so it is a state not an effect; (c) the three ordinary curtain calls each end on one broken-metre passage (a prompter's line that stops mid-foot). Rejected: scrambling letters (fails Inclusion: unreadable to a screen reader and to Mace's seat); hiding the numerals (hides information the player needs). Consequence: legibility is traded for atmosphere only at the cost of a measured floor: contrast and size must hold at Sanity 1. Fence: the rule that the page stays readable is a floor, not a style; the effect is capped by it.
+
+## Panel Report, WHOLE, round R2 (artifact: `_src/panel/R2/shots/*.png`, `_src/panel/R2/evidence.md`; verdicts in `_src/panel/R2/verdicts/`)
+Seats: Mace (new), Gombrich, Nietzsche, Shklovsky, Sontag, Cairo; sonnet, one agent each, at most three at a time, 200 to 250 words.
+| Critic | Anchor | Observed in the work | Verdict |
+|---|---|---|---|
+| Mace | Universal design (Mace) | lab focus ring burgundy on dark green about 1.3:1; focus dropped to body after every lab action; no forced-colors rule so every pip reads empty; 44px targets and reduced motion pass; frayed pips have a real second channel | OBJECT |
+| Gombrich | The Sense of Order | tray resolved; lab bar resolved; title still overprints the moon; moon cut at the stage's top edge; audience row sliced at the right frame edge; fused figure and hatched pips work | OBJECT |
+| Nietzsche | Birth of Tragedy | climax art partly resolved; bell sway timid; Sanity still a tidy meter, art stays composed at Sanity 1; stumble only in last beats; the black SyntaxError block is the one true rupture | OBJECT |
+| Shklovsky | Art as Technique | raw source first resolved; tamper alters the real function but is a menu of four; tamper gated behind one honest run; aria-labels gloss each mark in friendly prose; manuscript layout never breaks | OBJECT |
+| Sontag | Against Interpretation | tray resolved; Reckoning merge resolved; endings differ (only kept seen); Ledger still a scoreboard; low-Sanity effect nearly invisible; "not yet seen" list teaches collecting; mobile lab block notch | OBJECT |
+| Cairo | How Charts Lie | sway, whitelist, sandbox, contrast 15.84 and 10.51 reproduced; tamper payout was once per mark not once; M10 skew figure stale; README test count stale; save load checks only version and scene | OBJECT |
+Andon: none formally; the invisible low-Sanity effect was raised by three seats independently (Sontag, Nietzsche, Gombrich).
+
+#### Resolutions, round R2
+| Finding | Resolution |
+|---|---|
+| Mace: focus ring invisible in the lab | ADAPT: `.lab :focus-visible` 3px gold; measured by `a11y.mjs`: rgb(240,185,58) on rgb(15,27,24) = 9.83:1 |
+| Mace: focus lost after each lab action; unreliable live region | ADAPT: the focused control is found again by its data attribute or id after render; results are announced once through a persistent `#sr` status region; `#page` is `aria-live=off` while in the lab; measured by `a11y.mjs`, which fails on the build before the fix (4 focus assertions fail there) |
+| Mace: no forced-colors rule; pressed chip by colour only; progress bar has no role | ADAPT: `forced-colors` rule (CanvasText fills), a check glyph on a pressed chip, `role=img` on the progress diamonds; measured under `forcedColors: active`: filled pip rgb(0,0,0) vs canvas rgb(255,255,255). Not run under a real screen reader |
+| Gombrich: title overprints the moon | ADAPT: title moon moved to x=245 (spec `moonX`), clear of the letters in `docs/screens/title-d.png` |
+| Gombrich: moon cut at the top of the stage; audience sliced at the frame edge | ADAPT: moon lowered 34 units; odd audience rows end on 8 whole figures; looked at in `d-lowsanity` and `r2-d-kept` |
+| Gombrich: skew not visible | ADAPT with Sontag/Nietzsche: stronger skew, ghost shadow 2px, stage tilt at Sanity <=2; seen in `r2-d-lowsanity.png`; legibility floor not re-measured under the shadow |
+| Nietzsche + Sontag: Sanity still a tidy meter; art composed at Sanity 1 | ADAPT (partly): stage tilt and line stagger added; the meter itself stays (master prompt asks for visible attributes); DEFERRED beyond that |
+| Nietzsche: bell sway timid | DEFERRED: 2px is a deliberate cap for the Inclusion floor; Mace verified reduced motion; a stronger toll needs a seat verdict on safety |
+| Nietzsche: stumble only in last beats; echo the black block at the climax | ADAPT (partly): Reckoning gets a black "the formula" beat when `tampered`; the stumble remains in the final beats; DEFERRED: an earlier stumble |
+| Shklovsky: manuscript layout never breaks (F1, F6) | DEFERRED: OPEN, the largest ambition left |
+| Shklovsky: tamper gated behind one honest run | DEFERRED: the honest run is the control the tamper is read against; revisit with a seat |
+| Shklovsky: aria-label glosses each mark | ADAPT: aria-label is now "Change the mark to <mark>"; the gloss text is no longer announced |
+| Sontag: Ledger reads as a scoreboard | DEFERRED (second time): design choice from the master prompt |
+| Sontag: "not yet seen / ???" teaches collecting | ADAPT: unseen endings are no longer listed; only the count and the seen titles remain |
+| Sontag: mobile lab block stops short of the right edge | ADAPT: found as a horizontally scrolled `.ms-scroll` (a `min-content` fieldset plus `scrollIntoView`); `.lab fieldset{min-width:0}` and `.ms-scroll{overflow-x:hidden}`; `r2probe.mjs` now measures `.ms-scroll` scrollWidth minus clientWidth: 0 at both sizes |
+| Cairo: tamper payout once per mark | ADAPT: payout keyed once per game; test asserts four marks give +1 Knowledge in total |
+| Cairo: M10 skew figure stale; README says 14 tests | ADAPT: both corrected |
+| Cairo: "five distinct ending drawings" compares strings | OVERRULE in part (premise partly right): the test also asserts which ending draws which element (torn frame only in the hidden ending, floodwater only in the drowned ending); no pixel comparison was done |
+| Cairo: load checks only version and scene | DEFERRED: a malformed but versioned save is not validated; recorded in the Frontier |
+Fixes after R2 are **applied, not re-judged**.
+
+## Frontier after R2
+| Candidate | Status |
+|---|---|
+| Break the manuscript's own layout once (Shklovsky F1, F6) | OPEN |
+| Surface the tamper earlier than the first honest run (Shklovsky F4) | DEFERRED (reasoned) |
+| Earlier stumble in the verse; a stronger bell (Nietzsche) | OPEN |
+| Ledger as phrases, not bars (Sontag F4, twice) | DEFERRED (master prompt) |
+| Validate a loaded save beyond version and scene (Cairo) | OPEN |
+| A real screen-reader pass; non-Chromium browsers; the bell by ear | OPEN (needs a person or another browser) |
+| Per-scene art for the other scenes, Astronomer in Reckoning | OPEN |
+| Acts II to V, PyTorch milestone | OPEN (out of scope for the slice) |
+
+## Anchor Ledger, R2 update
+| Anchor | Status | Evidence |
+|---|---|---|
+| Manifesto of Surrealism (André Breton) | KEEP, pushed (M8, M9) | survived Shklovsky F3 (still a menu): the engine's real SyntaxError is the strongest moment (Nietzsche F3) |
+| The Art of Looking Sideways (Alan Fletcher) | applied (M9) | the formula answers in a black block beside the verse |
+| Complexity and Contradiction in Architecture (Robert Venturi) | KEEP | Nietzsche says still too tidy; art per scene added (M6) |
+| WCAG 2.2 Contrast and Perceivability (W3C) | KEEP | Mace F1 (focus ring) fixed; F3 (forced colours) fixed |
+| The Elements of Typographic Style (Robert Bringhurst) | KEEP | Sontag F2 and Cairo untouched; low-Sanity skew tested against the legibility floor only by eye |
+| Interaction of Color (Josef Albers) | KEEP | no hue edited in R2; palette.py unchanged |
+| Beauty (Stefan Sagmeister, Jessica Walsh) | KEEP | survived Sontag F4 for the second time |
+
+## 2g, final-state re-measure of the figures this artifact prints (after the last edit to `site/`)
+| Printed figure | Reproduced by | Value | Result |
+|---|---|---|---|
+| 16 scenes, 5 endings, 16 reachable | `node _src/tools/validate.mjs` | 16 / 5 / 16, valid | reproducible |
+| 19 engine tests | `node --test _src/tests/engine.test.mjs` | 19 pass, 0 fail | reproducible |
+| dE76 42.3 and 35.8; deep hues >=4.74 | `python3 _src/tools/palette.py` | 42.3, 35.8, 4.74 | reproducible |
+| 15.84:1 and 10.51:1 (the black formula block) | the same `cr()` on #A7F0BD and #7FC796 against #000000 | 15.84, 10.51 | reproducible (Cairo recomputed) |
+| 0 targets <44px, 0 text <12px, 0 sideways scroll, 3 sizes | `floor.mjs`; `r2probe.mjs` (lab, tamper, broken, Sanity 1, reckoning, ending, at 1280x800 and 390x844) | 0 / 0 / 0 and inner scroll 0 | reproducible. One caveat: `floor.mjs` reports a 1px element right-edge overflow in the first scene at 390 wide while the 3 s opening sway runs; `scrollWidth` is 0 (clipped) |
+| the bell sways 13 times and not under reduced motion | `node _src/tools/toll.mjs <node_modules>` | animation `toll`, 13 iterations, sideways 0; reduced: `none` | reproducible |
+| keyboard focus stays, results announced once, ring 9.83:1, forced-colours pips, pressed glyph | `node _src/tools/a11y.mjs <saves dir> <node_modules>` | 10 of 10 ok; 4 fail on the pre-fix build | reproducible |
+| keyboard-only play reaches an ending | `e2e.mjs http://127.0.0.1:8030 <node_modules>` | "The Candle Kept" | reproducible |
+Not measured: contrast of the manuscript under the low-Sanity shadow; real screen readers; Firefox and Safari; the bell's sound by ear; first-screen bytes.
+
+## Stop test after R2
+- S1: **not met** (OPEN items above).
+- S2: **not met**: all six seats objected in R2; the fixes in this section were applied after the round and are not re-judged.
+- S3: **not met** (no quiet round).
+- S4: the boldest Breaker (M8, the tamper) was pushed: it is now the one moment every seat names as a rupture; measured delta: Cairo and Nietzsche both name the real SyntaxError block; the intended lever for "layout rupture" was inert in R2 (Shklovsky F1 and F6 still stand), so S4 is met for the code lab and open for the page.
+- S5: Breton -.-> Fletcher applied (M9).
+**The run is still incomplete.** Resume: reconvene all six seats at `full` on this state (R3), with the Frontier's first three rows as the targets.
+
+## Double loop, R2
+Mace's seat found four real defects that five style seats and my own probes had walked past (focus colour, focus loss, forced colours, a horizontally scrolled inner container), which confirms the R1 double-loop amendment: seat Mace at R0. The graph amendment holds: add a Breaker node for diegetic code. New amendment: the probes measured the document, not each inner scroll container; every artifact with its own scroll region needs that region measured.
+
+## Compliance Check, R2 additions
+- [x] Decision Records M6 to M10 written before the moves (this time) - [x] Mace seated - [x] Panel Report, resolutions tabulated, post-round fixes marked "applied, not re-judged"
+- [x] 2g table, after the last edit - [ ] S2, S3 (not met) - [ ] Ledger import (not run)
+- Spend: full seats, sonnet, 6 agents, 1 round (R2). Relaxed: R3 not convened.
